@@ -538,6 +538,9 @@
     text-transform:uppercase; background:var(--gold-soft); color:#2c1f08; flex:none;
   }
   .plan-detail-cta{ margin-top:24px; display:inline-flex; }
+  .plan-detail-acciones{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .plan-detail-acciones .plan-detail-cta{ margin-top:0; }
+  .plan-notas{ margin-top:8px; }
   .plan-compare-head{ margin-top:4px; }
 
   .plan-reel{
@@ -874,7 +877,7 @@
             <span class="gate-plan-featured-badge">Más elegido</span>
             <span class="gp-tier">KNOVA Cloud · Mensual</span>
             <p class="gp-price">Desde Q150<span style="font-size:0.85rem;color:#aba592;font-weight:500;">/mes</span></p>
-            <p class="gp-desc">Windows y web con nube — accede desde cualquier dispositivo.</p>
+            <p class="gp-desc">Web y Android con nube — accede desde cualquier dispositivo.</p>
             <div class="gp-motion" aria-hidden="true">
               <div class="gp-cloud">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
@@ -886,7 +889,7 @@
           <div class="gate-plan">
             <span class="gp-tier">KNOVA Multiplataforma · Mensual</span>
             <p class="gp-price">Desde Q250<span style="font-size:0.85rem;color:#aba592;font-weight:500;">/mes</span></p>
-            <p class="gp-desc">Windows + web + Android, sincronizados en todo momento.</p>
+            <p class="gp-desc">Web, Android y Windows, sincronizados en todo momento.</p>
             <div class="gp-motion" aria-hidden="true">
               <div class="gp-multi">
                 <svg class="gp-multi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
@@ -1113,7 +1116,7 @@
         <p class="price-base-connector">+ elige tu plan mensual</p>
       </div>
 
-      <div class="plan-detail plan-detail-reverse reveal">
+      <div class="plan-detail plan-detail-reverse reveal" data-video="cloud">
         <div class="plan-detail-info">
           <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a4 4 0 1 1 .7-7.94 5.5 5.5 0 0 1 10.6 1.9A3.5 3.5 0 0 1 17 19H6.5Z"/></svg></div>
           <div class="plan-tier-row">
@@ -1122,16 +1125,19 @@
             <span class="plan-detail-tag">Más elegido</span>
           </div>
           <p class="plan-price"><span class="price-from">Plan mensual</span>+Q150<span class="price-period">/mes</span></p>
-          <p class="plan-desc">Aplicación para Windows y web con nube.</p>
+          <p class="plan-desc">Web y Android, con nube. Hasta 3 usuarios y 1 sucursal.</p>
           <ul>
-            <li>Plantilla de la industria seleccionada</li>
-            <li>Módulos de inventario, compras y reportes</li>
-            <li>Usuarios y permisos</li>
-            <li>Acceso desde cualquier dispositivo</li>
+            <li>11 módulos incluidos: inventario, clientes, ventas y pedidos, reportes y usuarios</li>
+            <li>Corte de caja, código de barras y QR, conteo físico y mermas</li>
+            <li>Calculadora de costos y cotizaciones en PDF</li>
+            <li>Un módulo de regalo según tu tipo de negocio</li>
             <li>Soporte y mantenimiento</li>
           </ul>
           <p class="plan-note">Ideal para negocios que necesitan gestionar su información desde cualquier lugar.</p>
-          <a class="btn btn-outline plan-detail-cta" href="#" data-target="page-contacto">Elegir KNOVA Cloud</a>
+          <div class="plan-detail-acciones">
+            <a class="btn btn-primary plan-detail-cta" href="https://app.knovagt.com/arma/?plan=cloud" target="_blank" rel="noopener">Armar mi app</a>
+            <button type="button" class="btn btn-outline plan-detail-cta plan-clickable" data-video="cloud" data-video-label="KNOVA Cloud">▶ Ver cómo funciona</button>
+          </div>
         </div>
         <div class="plan-reel" data-group="cloud" tabindex="0" role="button" aria-label="Ver capturas reales de un sistema KNOVA Cloud en uso">
           <img src="portfolio/cloud-1.jpg" alt="Dashboard del negocio" loading="lazy">
@@ -1142,7 +1148,7 @@
         </div>
       </div>
 
-      <div class="plan-detail reveal">
+      <div class="plan-detail reveal" data-video="multi">
         <div class="plan-detail-info">
           <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
           <div class="plan-tier-row">
@@ -1150,16 +1156,19 @@
             <span class="pv-tag">Mensual</span>
           </div>
           <p class="plan-price"><span class="price-from">Plan mensual</span>+Q250<span class="price-period">/mes</span></p>
-          <p class="plan-desc">Windows + web + Android.</p>
+          <p class="plan-desc">Web, Android y Windows. Hasta 8 usuarios y 2 sucursales.</p>
           <ul>
-            <li>Todo lo del plan Cloud</li>
-            <li>Aplicación móvil para Android</li>
-            <li>Personalización avanzada por industria</li>
-            <li>Integraciones y módulos adicionales</li>
+            <li>16 módulos incluidos: todo lo del plan Cloud</li>
+            <li>Proveedores y compras, lotes y vencimientos</li>
+            <li>Puntos de lealtad, CRM y catálogo tipo revista</li>
+            <li>Un módulo de regalo según tu tipo de negocio</li>
             <li>Soporte prioritario</li>
           </ul>
           <p class="plan-note">Ideal para negocios que necesitan movilidad y mayor control en sus operaciones.</p>
-          <a class="btn btn-outline plan-detail-cta" href="#" data-target="page-contacto">Elegir KNOVA Multiplataforma</a>
+          <div class="plan-detail-acciones">
+            <a class="btn btn-primary plan-detail-cta" href="https://app.knovagt.com/arma/?plan=multi" target="_blank" rel="noopener">Armar mi app</a>
+            <button type="button" class="btn btn-outline plan-detail-cta plan-clickable" data-video="multi" data-video-label="KNOVA Multiplataforma">▶ Ver cómo funciona</button>
+          </div>
         </div>
         <div class="plan-reel" data-group="multi" tabindex="0" role="button" aria-label="Ver capturas reales de un sistema KNOVA Multiplataforma en uso">
           <img src="portfolio/multi-1.jpg" alt="Seguimiento de tratamientos" loading="lazy">
@@ -1170,56 +1179,7 @@
         </div>
       </div>
 
-      <div class="page-block">
-        <div class="section-head reveal plan-compare-head">
-          <span class="eyebrow">Comparación rápida</span>
-          <h2>Los 2 planes, uno junto al otro</h2>
-          <p>Todo proyecto empieza con el mismo costo de creación — la diferencia está en cómo accedes a tu sistema después.</p>
-        </div>
-        <div class="price-base price-base-compact reveal">
-          <span class="price-base-tag">Costo de creación · pago único</span>
-          <p class="price-base-amount">Q300</p>
-          <p class="price-base-connector">+ tu plan mensual</p>
-        </div>
-        <div class="catalog reveal">
-          <div class="plan plan-clickable plan-featured" data-video="cloud" data-video-label="KNOVA Cloud" tabindex="0" role="button" aria-label="Ver video de ejemplo de KNOVA Cloud">
-            <span class="plan-featured-badge">Más elegido</span>
-            <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a4 4 0 1 1 .7-7.94 5.5 5.5 0 0 1 10.6 1.9A3.5 3.5 0 0 1 17 19H6.5Z"/></svg></div>
-            <div class="plan-tier-row">
-              <span class="plan-tier">KNOVA Cloud</span>
-              <span class="pv-tag">Mensual</span>
-            </div>
-            <p class="plan-price"><span class="price-from">Plan mensual</span>+Q150<span class="price-period">/mes</span></p>
-            <p class="plan-desc">Aplicación para Windows y web con nube.</p>
-            <ul>
-              <li>Plantilla de la industria seleccionada</li>
-              <li>Módulos de inventario, compras y reportes</li>
-              <li>Usuarios y permisos</li>
-              <li>Acceso desde cualquier dispositivo</li>
-              <li>Soporte y mantenimiento</li>
-            </ul>
-            <p class="plan-note">Ideal para negocios que necesitan gestionar su información desde cualquier lugar.</p>
-            <span class="plan-video-hint">▶ Ver ejemplo en video</span>
-          </div>
-          <div class="plan plan-clickable" data-video="multi" data-video-label="KNOVA Multiplataforma" tabindex="0" role="button" aria-label="Ver video de ejemplo de KNOVA Multiplataforma">
-            <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
-            <div class="plan-tier-row">
-              <span class="plan-tier">KNOVA Multiplataforma</span>
-              <span class="pv-tag">Mensual</span>
-            </div>
-            <p class="plan-price"><span class="price-from">Plan mensual</span>+Q250<span class="price-period">/mes</span></p>
-            <p class="plan-desc">Windows + web + Android.</p>
-            <ul>
-              <li>Todo lo del plan Cloud</li>
-              <li>Aplicación móvil para Android</li>
-              <li>Personalización avanzada por industria</li>
-              <li>Integraciones y módulos adicionales</li>
-              <li>Soporte prioritario</li>
-            </ul>
-            <p class="plan-note">Ideal para negocios que necesitan movilidad y mayor control en sus operaciones.</p>
-            <span class="plan-video-hint">▶ Ver ejemplo en video</span>
-          </div>
-        </div>
+      <div class="plan-notas reveal">
         <p class="catalog-note">Seguridad de tus datos · Soporte técnico · Actualizaciones constantes · Personalización real.</p>
         <p class="catalog-note">Aceptamos <b>pago con tarjeta y cuotas</b>, según las necesidades de tu proyecto — pagos seguros y flexibles.</p>
       </div>
@@ -2084,7 +2044,7 @@ var ThinkingOrbEngine = (function(){
             setTimeout(function(){
               var planEl = target === 'local'
                 ? document.getElementById('precioBase')
-                : document.querySelector('.plan[data-video="' + target + '"]');
+                : document.querySelector('.plan-detail[data-video="' + target + '"]');
               if(planEl){
                 planEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
                 planEl.classList.add('plan-pulse');
