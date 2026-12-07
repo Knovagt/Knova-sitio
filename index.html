@@ -478,6 +478,18 @@
     display:flex; align-items:center; justify-content:center; color:var(--gold-soft); font-size:1rem;
   }
   .video-modal-frame.has-video .video-modal-placeholder{ display:none; }
+  .video-modal-actions{ display:flex; gap:12px; margin-top:20px; }
+  .video-modal-actions .btn{ flex:1; padding:14px 18px; }
+  .video-cta-crear{ background:var(--brand-gradient); color:#141210; border-color:transparent; }
+  .video-cta-crear:hover{ filter:brightness(1.08); }
+  .video-cta-consulta{ background:transparent; color:var(--dark-text); border-color:var(--dark-border); }
+  .video-cta-consulta:hover{ border-color:var(--gold-soft); color:var(--gold-soft); }
+  .video-modal-kicker{ display:block; font-family:'Work Sans', sans-serif; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--dark-text-dim); margin-bottom:4px; }
+  .video-modal-note{ margin-top:12px; text-align:center; font-size:0.85rem; color:var(--dark-text-dim); }
+  @media (max-width:520px){ .video-modal-content{ padding:22px 18px; } .video-modal-close{ width:42px; height:42px; top:12px; right:12px; } .video-modal-actions{ flex-direction:column; gap:10px; } }
+  .video-modal-content{ max-height:calc(100vh - 24px); overflow-y:auto; }
+  .video-modal-frame.vertical{ aspect-ratio:9/16; width:auto; height:min(56vh, 600px); max-width:100%; margin:0 auto; }
+  .video-modal-frame video{ object-fit:contain; }
 
   /* ---------- Price base (costo de creación) ---------- */
   .price-base{
@@ -1270,14 +1282,19 @@
   <div class="video-modal-backdrop" data-close-modal></div>
   <div class="video-modal-content" role="dialog" aria-modal="true" aria-labelledby="videoModalLabel">
     <button class="video-modal-close" type="button" data-close-modal aria-label="Cerrar video">✕</button>
-    <p class="video-modal-label" id="videoModalLabel">Plan <span id="videoModalPlan">Básico</span></p>
+    <p class="video-modal-label" id="videoModalLabel"><small class="video-modal-kicker">Así funciona tu app</small><span id="videoModalPlan">KNOVA Cloud</span></p>
     <div class="video-modal-frame">
       <video id="videoModalPlayer" playsinline controls muted loop></video>
       <div id="videoModalPlaceholder" class="video-modal-placeholder">
         <span class="video-modal-placeholder-icon">▶</span>
-        <p>Video de ejemplo próximamente</p>
+        <p>El video se está actualizando. Mientras tanto, puedes crear tu app o escribirnos.</p>
       </div>
     </div>
+    <div class="video-modal-actions">
+      <a class="btn video-cta-crear" id="videoModalCrear" href="https://app.knovagt.com/arma/" target="_blank" rel="noopener">Crear mi app</a>
+      <a class="btn video-cta-consulta" id="videoModalConsulta" href="https://wa.me/50242777774" target="_blank" rel="noopener">Hacer una consulta</a>
+    </div>
+    <p class="video-modal-note">La armas en unos 3 minutos y pagas cuando la quieras activar.</p>
   </div>
 </div>
 
@@ -2171,11 +2188,14 @@ var ThinkingOrbEngine = (function(){
 
   // ---- Plan video modal (Básico / Intermedio / Avanzado) ----
   (function(){
-    // Fill in a video URL per plan — webm first (smaller), mp4 as the compatibility fallback.
-    var videoSources = {
-      cloud: [{ src: 'video/cloud-demo.webm', type: 'video/webm' }, { src: 'video/cloud-demo.mp4', type: 'video/mp4' }],
-      multi: [{ src: 'video/multi-demo.webm', type: 'video/webm' }, { src: 'video/multi-demo.mp4', type: 'video/mp4' }]
+    // Recorrido de todas las funciones de la app: horizontal en computadora, vertical en celular.
+    var esCelular = function(){ return window.matchMedia('(max-width: 759px)').matches; };
+    var recorrido = function(){
+      return esCelular()
+        ? [{ src: 'video/knova-funciones-celular.mp4', type: 'video/mp4' }]
+        : [{ src: 'video/knova-funciones.mp4', type: 'video/mp4' }];
     };
+    var videoSources = { cloud: recorrido, multi: recorrido };
 
     var modal = document.getElementById('videoModal');
     var frame = modal.querySelector('.video-modal-frame');
@@ -2184,13 +2204,18 @@ var ThinkingOrbEngine = (function(){
     var lastFocused = null;
 
     function openVideo(key, label, triggerEl){
-      var sources = videoSources[key];
+      var sources = typeof videoSources[key] === 'function' ? videoSources[key]() : videoSources[key];
+      frame.classList.toggle('vertical', esCelular());
+      document.getElementById('videoModalCrear').href = 'https://app.knovagt.com/arma/?plan=' + encodeURIComponent(key);
+      document.getElementById('videoModalConsulta').href = 'https://wa.me/50242777774?text=' + encodeURIComponent('Hola KNOVA, vi el video del plan ' + label + ' y tengo una consulta.');
       planLabel.textContent = label;
       if(sources && sources.length){
         player.innerHTML = '';
         sources.forEach(function(s){
           var el = document.createElement('source');
           el.src = s.src; el.type = s.type;
+          // Si el video no carga, mostramos el aviso en vez de un recuadro negro
+          el.addEventListener('error', function(){ frame.classList.remove('has-video'); });
           player.appendChild(el);
         });
         frame.classList.add('has-video');
