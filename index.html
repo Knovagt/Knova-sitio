@@ -1,2318 +1,699 @@
-<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fLWOA/stF4K23rVmBo8EMKmWCRScYUqVQSAqvKsQZt8=' 'sha256-0+p2ye/JsPu0MRvoZUQgjr2NNXffSeMXQfV5scBwwcE=' 'sha256-XzTf68IVvnm1Z6IInZWGmB/pz/Jd7DVHGGLTqPdAY44=' 'sha256-7LRsNfZ7hKBcPPx9CQj/sboWCx9fNL2I2PJVI5WqoNQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-src 'none'; manifest-src 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display='none'}}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Knova</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNOVA · La app de tu negocio, armada a tu medida</title>
+<meta name="description" content="Ventas, inventario, caja, clientes y reportes en una sola app con tu nombre y tus colores. Hecho en Guatemala, desde Q150 al mes.">
+<meta name="theme-color" content="#081A33">
+<link rel="icon" href="img/knova-perfil.png">
+<meta property="og:title" content="KNOVA · La app de tu negocio">
+<meta property="og:description" content="Ventas, inventario, caja, clientes y reportes con tu nombre y tus colores.">
+<meta property="og:image" content="https://knovagt.com/img/knova-perfil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Work+Sans:wght@400;500;600&display=swap');
+:root{
+  --navy:#0B1F3A; --navy2:#122B4F; --navy3:#1B3A66;
+  --oro:#D5AE63; --oro2:#C9A227; --crema:#F7F5EF; --tinta:#14171F; --gris:#5B6272; --linea:#E4E1D8;
+  --menta:#CFE6DF; --cielo:#D6E2F3; --arena:#F1E3C2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo-txt,.cifra b{font-family:"Jost",sans-serif;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.envoltura{width:min(1200px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
 
-  :root{
-    --cream:#f7f5ef;
-    --paper:#ffffff;
-    --ink:#13131c;
-    --gold:#8a6a26;
-    --gold-soft:#d5ae63;
-    --hairline:#e7e2d4;
-    --muted:#6b6457;
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.barra{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:20px;height:30px}
+.logo-txt{font-weight:600;font-size:22px;letter-spacing:.14em}
+nav.menu{display:flex;gap:26px;margin-left:12px}
+nav.menu a{text-decoration:none;font-size:15px;color:var(--gris)}
+nav.menu a:hover{color:var(--tinta)}
+.der{margin-left:auto;display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:600 15px "Work Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-oro{background:var(--oro);color:var(--navy)}
+.btn-oro:hover{background:#e3c07a}
+.btn-linea{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-linea:hover{background:var(--navy);color:#fff}
+.btn-claro{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-claro:hover{background:#fff;color:var(--navy)}
+.entrar{font-size:15px;text-decoration:none;color:var(--navy);font-weight:500}
 
-    --bg: var(--cream);
-    --surface: var(--paper);
-    --text: var(--ink);
-    --text-dim: var(--muted);
-    --heading: var(--ink);
-    --accent: var(--gold);
-    --accent-text:#ffffff;
-    --border: var(--hairline);
-    --brand-gradient: linear-gradient(135deg, var(--gold-soft), var(--gold));
-    --dark-bg:#0b0b10;
-    --dark-text:#f5f3ec;
-    --dark-text-dim:#9a9488;
-    --dark-border:rgba(245,243,236,0.12);
-    --bloom-1:rgba(213,174,99,0.16);
-    --bloom-2:rgba(213,174,99,0.08);
-    --grain-opacity:0.45;
-    --shadow-sm: 0 1px 2px rgba(20,15,5,0.05), 0 10px 24px -14px rgba(20,15,5,0.14);
-    --shadow-hover: 0 8px 16px rgba(20,15,5,0.07), 0 28px 46px -18px rgba(197,146,38,0.26);
-  }
+/* Hero */
+.hero-wrap{padding:18px 0 0}
+.hero{position:relative;background:var(--navy);border-radius:32px;overflow:hidden;color:#fff;padding:74px 6% 0;text-align:center}
+.hero .onda{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 8px 6px 16px;font-size:14px;color:#dfe5ef;position:relative}
+.chip a{background:var(--oro);color:var(--navy);border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:600;font-size:13px}
+.hero h1{position:relative;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:600;max-width:15ch;margin:26px auto 18px}
+.hero p.sub{position:relative;font-size:clamp(16px,1.5vw,19px);color:#c4cddb;max-width:58ch;margin:0 auto}
+.hero .acciones{position:relative;display:flex;gap:12px;justify-content:center;margin:32px 0 56px;flex-wrap:wrap}
+.escena{position:relative;max-width:1000px;margin:0 auto}
+.laptop{position:relative;margin-right:12%;max-height:clamp(220px,38vw,460px);background:#0a1428;border:10px solid #1d2d47;border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35)}
+.laptop img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.telefono{position:absolute;right:0;bottom:-70px;width:clamp(120px,19%,200px);border:8px solid #0a1428;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.telefono img{width:100%;aspect-ratio:700/1514;object-fit:cover;object-position:top}
 
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0b0b10;
-      --surface:#161620;
-      --text:#f5f3ec;
-      --text-dim:#9a9488;
-      --heading:#f5f3ec;
-      --gold:#d5ae63;
-      --accent: var(--gold-soft);
-      --accent-text:#0b0b10;
-      --border:rgba(245,243,236,0.12);
-      --bloom-1:rgba(213,174,99,0.12);
-      --bloom-2:rgba(213,174,99,0.07);
-      --grain-opacity:0.32;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.55);
-      --shadow-hover: 0 10px 20px rgba(0,0,0,0.4), 0 30px 50px -18px rgba(213,174,99,0.24);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0b0b10;
-    --surface:#161620;
-    --text:#f5f3ec;
-    --text-dim:#9a9488;
-    --heading:#f5f3ec;
-    --gold:#d5ae63;
-    --accent: var(--gold-soft);
-    --accent-text:#0b0b10;
-    --border:rgba(245,243,236,0.12);
-    --bloom-1:rgba(213,174,99,0.12);
-    --bloom-2:rgba(213,174,99,0.07);
-    --grain-opacity:0.32;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.55);
-    --shadow-hover: 0 10px 20px rgba(0,0,0,0.4), 0 30px 50px -18px rgba(213,174,99,0.24);
-  }
+/* Cifras */
+.cifras{padding:96px 0 80px}
+.cifras h2{font-size:clamp(28px,3vw,40px);font-weight:600;text-align:center;margin-bottom:46px}
+.fila-cifras{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.cifra{padding:34px 24px;text-align:center}
+.cifra+.cifra{border-left:1px solid var(--linea)}
+.cifra b{display:block;font-size:clamp(36px,4vw,54px);font-weight:600;color:var(--navy);line-height:1}
+.cifra span{display:block;margin-top:10px;color:var(--gris);font-size:15px}
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+/* Funciones con pestañas */
+.funciones{padding:40px 0 100px;text-align:center}
+.funciones h2,.pasos h2,.numeros h2,.planes h2,.video h2{font-size:clamp(30px,3.4vw,46px);font-weight:600;line-height:1.1;max-width:20ch;margin:0 auto 14px}
+.intro{color:var(--gris);max-width:60ch;margin:0 auto 34px;font-size:17px}
+.pestanas{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;background:var(--crema);padding:6px;border-radius:999px;margin-bottom:34px}
+.pestanas button{border:0;background:transparent;font:500 15px "Work Sans",sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--gris)}
+.pestanas button[aria-selected=true]{background:var(--navy);color:#fff}
+.panel-func{display:grid;grid-template-columns:1fr 1.5fr;gap:0;background:var(--navy);border-radius:28px;overflow:hidden;text-align:left;color:#fff;min-height:440px}
+.panel-func .txt{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+.panel-func h3{font-size:30px;font-weight:600;line-height:1.15;margin-bottom:14px}
+.panel-func p{color:#c4cddb;margin-bottom:20px}
+.panel-func ul{list-style:none;display:grid;gap:10px}
+.panel-func li{padding-left:26px;position:relative;color:#e6ebf2}
+.panel-func li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:2px;background:var(--oro)}
+.panel-func .foto{background:var(--navy2);display:flex;align-items:flex-start;max-height:520px;overflow:hidden;justify-content:center;padding:40px 40px 0;gap:20px}
+.panel-func .foto img.pc{border-radius:12px 12px 0 0;box-shadow:0 -6px 40px rgba(0,0,0,.35);width:100%}
+.panel-func .foto img.cel{width:46%;max-width:250px;border-radius:24px 24px 0 0;border:6px solid #0a1428;border-bottom:0}
 
-  /* ---------- Ambient background depth (bloom + grain) ---------- */
-  .bg-texture{
-    position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 46% at 88% -8%, var(--bloom-1), transparent 62%),
-      radial-gradient(ellipse 50% 42% at 6% 108%, var(--bloom-2), transparent 60%),
-      radial-gradient(ellipse 40% 34% at 50% 40%, var(--bloom-2), transparent 65%),
-      var(--bg);
-    animation:bgDrift 34s ease-in-out infinite alternate;
-  }
-  @keyframes bgDrift{
-    0%{ background-position:0% 0%, 0% 0%, 0% 0%, 0 0; }
-    100%{ background-position:5% 4%, -4% -5%, 3% -3%, 0 0; }
-  }
-  .bg-texture::after{
-    content:''; position:absolute; inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity:var(--grain-opacity); mix-blend-mode:overlay;
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
+/* Industrias */
+.industrias{background:var(--navy);color:#fff;padding:100px 0;border-radius:32px;margin:0 auto;width:min(1280px,96vw)}
+.cab-ind{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.cab-ind h2{font-size:clamp(30px,3.4vw,46px);font-weight:600;line-height:1.1;max-width:16ch}
+.cab-ind p{color:#c4cddb;max-width:44ch}
+.cambio{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:5px;margin-bottom:30px}
+.cambio button{border:0;background:transparent;color:#c4cddb;font:500 15px "Work Sans",sans-serif;padding:10px 22px;border-radius:999px;cursor:pointer}
+.cambio button[aria-pressed=true]{background:var(--oro);color:var(--navy)}
+.acordeon{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tarjeta-ind{border-radius:24px;overflow:hidden;background:var(--navy2);display:grid;grid-template-rows:auto 1fr}
+.tarjeta-ind .lienzo{height:300px;display:flex;justify-content:center;align-items:flex-start;padding:30px 30px 0;overflow:hidden}
+.tarjeta-ind .lienzo img.cel{width:200px;border-radius:22px 22px 0 0;border:6px solid #0a1428;border-bottom:0}
+.tarjeta-ind .lienzo img.pc{width:100%;border-radius:10px 10px 0 0}
+.l-menta{background:var(--menta)} .l-arena{background:var(--arena)} .l-cielo{background:var(--cielo)} .l-crema{background:var(--crema)}
+.tarjeta-ind .cuerpo{padding:26px 28px 28px}
+.tarjeta-ind h3{font-size:24px;font-weight:600;margin-bottom:8px}
+.tarjeta-ind p{color:#c4cddb}
+.tarjeta-ind details{margin-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.tarjeta-ind summary{cursor:pointer;padding:14px 0 4px;color:var(--oro);font-weight:600;list-style:none}
+.tarjeta-ind summary::-webkit-details-marker{display:none}
+.tarjeta-ind summary::after{content:" +";}
+.tarjeta-ind details[open] summary::after{content:" −"}
+.tarjeta-ind details ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.tarjeta-ind details li{background:rgba(255,255,255,.08);border-radius:999px;padding:5px 12px;font-size:14px}
+.lista-ind{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.lista-ind span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;font-size:14px;color:#dfe5ef}
 
-  h1,h2,h3{
-    font-family:'Jost', ui-sans-serif, system-ui, sans-serif;
-    color:var(--heading);
-    margin:0;
-    text-wrap:balance;
-    font-weight:400;
-  }
-  p{margin:0;}
-  a{color:inherit;}
-  .eyebrow{
-    font-family:'Work Sans', sans-serif;
-    font-size:0.72rem;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--muted);
-    font-weight:600;
-  }
+/* Dispositivos */
+.dispositivos{padding:110px 0 40px}
+.disp-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.disp-grid h2{font-size:clamp(30px,3.4vw,46px);font-weight:600;line-height:1.1;margin-bottom:16px}
+.disp-grid p{color:var(--gris);font-size:17px;margin-bottom:24px}
+.equipos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.equipo{border:1px solid var(--linea);border-radius:18px;padding:18px}
+.equipo b{display:block;font-family:"Jost",sans-serif;font-size:19px;font-weight:600}
+.equipo span{color:var(--gris);font-size:14px}
+.disp-foto{position:relative;background:var(--crema);border-radius:28px;padding:40px 40px 0;height:440px;overflow:hidden}
+.disp-foto .pc{border-radius:12px 12px 0 0;box-shadow:0 10px 40px rgba(11,31,58,.18)}
+.disp-foto .cel{position:absolute;right:30px;bottom:-40px;width:150px;border:6px solid #0a1428;border-radius:24px;box-shadow:0 20px 40px rgba(11,31,58,.3)}
 
-  .wrap{max-width:1080px; margin:0 auto; padding-inline:28px;}
+/* Pasos */
+.pasos{padding:100px 0;text-align:center}
+.fila-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left;margin-top:44px}
+.paso{background:var(--crema);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.paso .t{padding:28px 28px 0}
+.paso .n{font-family:"Jost",sans-serif;font-weight:600;color:var(--oro2);font-size:15px}
+.paso h3{font-size:24px;font-weight:600;margin:6px 0 8px}
+.paso p{color:var(--gris)}
+.paso .f{margin-top:auto;padding:26px 28px 0;height:290px;overflow:hidden;display:flex;justify-content:center}
+.paso .f img.cel{width:190px;border:6px solid #0a1428;border-bottom:0;border-radius:22px 22px 0 0;align-self:flex-start}
+.paso .f img.pc{border-radius:10px 10px 0 0;align-self:flex-start;box-shadow:0 6px 30px rgba(11,31,58,.15)}
 
-  /* ---------- Header ---------- */
-  header.site{
-    position:sticky; top:0; z-index:40;
-    background:color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:16px; padding-block:18px;
-  }
-  .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
-  .brand svg{display:block;}
-  .brand-word{
-    font-family:'Jost', sans-serif; font-weight:600; font-size:1.5rem;
-    letter-spacing:0.24em; color:var(--heading);
-  }
-  .logo-mark{ display:block; flex:none; width:19px; height:28px; color:var(--gold); }
-  .nav-links{display:none; gap:34px; align-items:center;}
-  @media (min-width:760px){ .nav-links{display:flex;} }
-  .nav-links a{
-    text-decoration:none; color:var(--text-dim); font-size:0.86rem; font-weight:500;
-    letter-spacing:0.02em; position:relative; padding-bottom:4px;
-  }
-  .nav-links a::after{
-    content:''; position:absolute; left:0; right:100%; bottom:0; height:1px;
-    background:var(--gold); transition:right 0.3s cubic-bezier(.2,.8,.2,1);
-  }
-  .nav-links a:hover{color:var(--heading);}
-  .nav-links a:hover::after{ right:0; }
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:13px 30px; border-radius:999px; font-weight:600; font-size:0.82rem;
-    letter-spacing:0.08em; text-transform:uppercase;
-    text-decoration:none; border:1px solid transparent; cursor:pointer;
-    font-family:'Work Sans', sans-serif;
-    transition:opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-  .btn-primary{background:var(--ink); color:var(--cream);}
-  .btn-primary:hover{background:var(--gold); color:var(--accent-text);}
-  .btn-outline{background:transparent; color:var(--heading); border-color:var(--border);}
-  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
-  .nav-actions{ display:flex; align-items:center; gap:18px; }
-  .nav-cta{display:none;}
-  @media (min-width:760px){ .nav-cta{display:inline-flex;} }
+/* Numeros */
+.numeros{padding:40px 0 110px;text-align:center}
+.num-panel{display:grid;grid-template-columns:260px 1fr;gap:28px;text-align:left;margin-top:40px}
+.num-lista{display:flex;flex-direction:column;gap:6px}
+.num-lista button{border:0;background:transparent;text-align:left;padding:16px 18px;border-radius:16px;cursor:pointer;font:inherit;border-left:3px solid transparent}
+.num-lista button b{display:block;font-family:"Jost",sans-serif;font-size:19px;font-weight:600;color:var(--tinta)}
+.num-lista button span{color:var(--gris);font-size:14px}
+.num-lista button[aria-selected=true]{background:var(--crema);border-left-color:var(--oro)}
+.num-vista{background:var(--cielo);border-radius:28px;padding:44px 44px 0;display:flex;justify-content:center;align-items:flex-start;height:500px;overflow:hidden}
+.num-vista img.pc{border-radius:12px 12px 0 0;box-shadow:0 10px 40px rgba(11,31,58,.2)}
+.num-vista img.cel{width:240px;border:7px solid #0a1428;border-bottom:0;border-radius:28px 28px 0 0}
 
-  /* ---------- Theme toggle ---------- */
-  .theme-toggle{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
-    background:transparent; color:var(--heading); cursor:pointer; flex:none; padding:0;
-    transition:border-color 0.25s ease, color 0.25s ease;
-  }
-  .theme-toggle:hover{ border-color:var(--gold); color:var(--gold); }
-  .theme-toggle svg{ width:18px; height:18px; display:block; }
-  .theme-toggle .icon-moon{ display:none; }
-  :root[data-theme="dark"] .theme-toggle .icon-sun{ display:none; }
-  :root[data-theme="dark"] .theme-toggle .icon-moon{ display:block; }
-  .mobile-nav .theme-toggle{ margin-top:6px; }
+/* Planes */
+.planes{background:var(--crema);padding:100px 0;text-align:center}
+.fila-planes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:40px auto 0;text-align:left}
+.plan{background:#fff;border:1px solid var(--linea);border-radius:26px;padding:36px}
+.plan.destacado{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan h3{font-size:24px;font-weight:600}
+.plan .precio{font-family:"Jost",sans-serif;font-size:46px;font-weight:600;margin:14px 0 4px;line-height:1}
+.plan .precio small{font-size:16px;font-weight:400;color:var(--gris)}
+.plan.destacado .precio small,.plan.destacado .nota{color:#c4cddb}
+.plan .nota{color:var(--gris);font-size:14px;margin-bottom:22px}
+.plan ul{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:var(--oro2)}
+.creacion{margin-top:26px;color:var(--gris)}
 
-  /* ---------- Mobile nav ---------- */
-  .nav-toggle{
-    display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:5px; width:40px; height:40px; border:none; background:transparent; cursor:pointer;
-    padding:0; flex:none;
-  }
-  @media (min-width:760px){ .nav-toggle{ display:none; } }
-  .nav-toggle span{
-    display:block; width:22px; height:1px; background:var(--heading);
-    transition:transform 0.3s ease, opacity 0.3s ease;
-  }
-  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+/* Video */
+.video{padding:110px 0;text-align:center}
+.marco-video{margin-top:36px;border-radius:28px;overflow:hidden;background:var(--navy);box-shadow:0 30px 80px rgba(11,31,58,.18)}
+.marco-video video{width:100%;display:block}
 
-  .mobile-nav{
-    position:fixed; inset:0; z-index:130; top:0;
-    background:var(--bg); opacity:0; pointer-events:none;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
-    transition:opacity 0.35s ease; overflow-y:auto; padding-block:60px;
-  }
-  .mobile-nav.open{ opacity:1; pointer-events:auto; }
-  @media (min-width:760px){ .mobile-nav{ display:none; } }
-  .mobile-nav a{
-    font-family:'Jost', sans-serif; font-size:1.7rem; color:var(--heading);
-    text-decoration:none; letter-spacing:0.02em;
-  }
-  .mobile-nav a:not(.btn):hover{ color:var(--gold); }
-  .mobile-nav .btn{ margin-top:12px; }
+/* CTA final */
+.final{padding:0 0 100px}
+.final .caja{background:var(--navy);border-radius:32px;color:#fff;padding:80px 6%;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(32px,4vw,56px);font-weight:600;line-height:1.05;max-width:18ch;margin:0 auto 16px;position:relative}
+.final p{color:#c4cddb;max-width:50ch;margin:0 auto 32px;position:relative}
+.final .acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 
-  /* ---------- Hero ---------- */
-  .hero{ padding-block: 84px 96px; position:relative; overflow:hidden; }
-  .hero .wrap{
-    display:grid; gap:56px; align-items:center;
-    grid-template-columns:1fr;
-    position:relative; z-index:2;
-  }
-  @media (min-width:920px){ .hero .wrap{ grid-template-columns:1.15fr 0.85fr; } }
-  .hero h1{ font-size:clamp(2.5rem, 5.4vw, 4rem); line-height:1.06; letter-spacing:0.01em; }
-  .hero h1 em{
-    font-style:normal; background:var(--brand-gradient);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .hero p.lead{
-    margin-top:22px; font-size:1.1rem; color:var(--text-dim); max-width:48ch; font-weight:400;
-  }
-  .hero-actions{ margin-top:34px; display:flex; gap:16px; flex-wrap:wrap; }
-  .hero-stats{
-    margin-top:40px; display:flex; gap:36px; flex-wrap:wrap;
-  }
-  .hero-stats div{ border-left:1px solid var(--border); padding-left:14px; }
-  .hero-stats b{ display:block; font-family:'Jost',sans-serif; font-size:1.5rem; color:var(--heading); font-weight:600; }
-  .hero-stats span{ font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+footer{border-top:1px solid var(--linea);padding:40px 0;color:var(--gris);font-size:14px}
+.pie{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.pie .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.pie a{text-decoration:none}
+.pie a:hover{color:var(--tinta)}
 
-  .hero-visual{
-    display:flex; align-items:center; justify-content:center;
-    position:relative; aspect-ratio:1; max-width:360px; margin-inline:auto; width:100%;
-  }
-  .hv-rings{ position:absolute; inset:0; width:100%; height:100%; }
-  .hv-core{
-    position:absolute; left:50%; top:50%; width:78px; height:78px; margin:-39px 0 0 -39px;
-    border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:color-mix(in srgb, var(--gold) 14%, var(--surface));
-    border:1px solid color-mix(in srgb, var(--gold) 34%, transparent);
-    box-shadow:var(--shadow-hover);
-  }
-  .hv-core svg{ width:32px; height:32px; color:var(--gold); }
-  .hv-node{
-    position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm);
-    animation:hvFloat 6s ease-in-out infinite;
-  }
-  .hv-node svg{ width:22px; height:22px; color:var(--gold); }
-  .hv-node-1{ left:22%; top:22%; animation-delay:0s; }
-  .hv-node-2{ left:78%; top:22%; animation-delay:1.4s; }
-  .hv-node-3{ left:78%; top:78%; animation-delay:2.8s; }
-  .hv-node-4{ left:22%; top:78%; animation-delay:4.2s; }
-  @keyframes hvFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-9px); } }
+.aviso-prop{background:var(--oro);color:var(--navy);text-align:center;font-size:14px;padding:8px 12px;font-weight:500}
 
-  /* ---------- Sections ---------- */
-  section{ padding-block:108px; }
-  .page-block{ padding-top:100px; margin-top:88px; border-top:1px solid var(--border); }
-  .section-head{ max-width:600px; margin-bottom:56px; }
-  .section-head .eyebrow{ margin-bottom:14px; display:block; }
-  .section-head h2{ font-size:clamp(1.9rem, 3.4vw, 2.5rem); }
-  .section-head p{ margin-top:16px; color:var(--text-dim); font-size:1.02rem; }
-  .rule{ border:none; border-top:1px solid var(--border); margin:0; }
+@media (max-width:900px){
+  nav.menu{display:none}
+  .fila-cifras{grid-template-columns:repeat(2,1fr)}
+  .cifra:nth-child(3){border-left:0}
+  .cifra:nth-child(n+3){border-top:1px solid var(--linea)}
+  .panel-func,.disp-grid,.num-panel{grid-template-columns:1fr}
+  .panel-func .txt{padding:36px 28px}
+  .panel-func .foto{padding:28px 20px 0}
+  .acordeon,.fila-pasos,.fila-planes{grid-template-columns:1fr}
+  .num-lista{flex-direction:row;overflow-x:auto}
+  .num-lista button{flex:0 0 auto;border-left:0;border-bottom:3px solid transparent}
+  .num-lista button[aria-selected=true]{border-bottom-color:var(--oro)}
+  .num-vista{height:400px;padding:30px 20px 0}
+  .equipos{grid-template-columns:1fr}
+  .disp-foto{height:340px;padding:26px 20px 0}
+  .der .btn-linea{display:none}
+}
+@media (max-width:560px){
+  .entrar{display:none}
+  .hero{padding:52px 6% 0;border-radius:24px}
+  .telefono{bottom:-40px}
+  .industrias{padding:70px 0;border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-  /* how it works */
-  .steps{
-    display:grid; gap:22px;
-    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
-  }
-  .step{
-    padding:30px 26px; border:1px solid var(--border); border-radius:22px; background:var(--surface);
-  }
-  .step .num{
-    width:44px; height:44px; border-radius:50%; flex:none;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Jost', sans-serif; font-size:1.1rem; color:var(--gold);
-    background:color-mix(in srgb, var(--gold) 10%, transparent);
-    border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
-    font-weight:600; margin-bottom:16px;
-  }
-  .step h3{ font-size:1.3rem; margin-bottom:10px; font-weight:500; }
-  .step p{ color:var(--text-dim); font-size:0.94rem; }
+/* ===== Efectos ===== */
+:root{--navy:#081A33;--navy2:#0F2748;--grad-oro:linear-gradient(135deg,#F3DDA4 0%,#D5AE63 45%,#A7802F 100%)}
+.progreso{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad-oro);z-index:50}
+header{transition:box-shadow .3s,background .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(8,26,51,.08)}
+header .barra{transition:height .3s}
+header.scrolled .barra{height:60px}
+/* Logo */
+.logo svg.r{width:22px;height:32px;overflow:visible}
+.logo svg.r path{stroke-dasharray:1;stroke-dashoffset:1;animation:trazar 1.4s cubic-bezier(.65,0,.35,1) forwards}
+.logo svg.r path+path{animation-delay:.35s}
+.logo-txt{display:inline-flex;font-weight:500;letter-spacing:.32em;color:var(--navy)}
+.logo-txt i{font-style:normal;display:inline-block;opacity:0;transform:translateY(8px);animation:letra .7s cubic-bezier(.2,.7,.2,1) forwards}
+.logo-txt i:nth-child(1){animation-delay:.6s}.logo-txt i:nth-child(2){animation-delay:.68s}.logo-txt i:nth-child(3){animation-delay:.76s}.logo-txt i:nth-child(4){animation-delay:.84s}.logo-txt i:nth-child(5){animation-delay:.92s}
+.logo{position:relative}
+.logo:hover .logo-txt i{animation:ola .6s ease both}
+.logo:hover .logo-txt i:nth-child(2){animation-delay:.05s}.logo:hover .logo-txt i:nth-child(3){animation-delay:.1s}.logo:hover .logo-txt i:nth-child(4){animation-delay:.15s}.logo:hover .logo-txt i:nth-child(5){animation-delay:.2s}
+.logo:hover svg.r{filter:drop-shadow(0 0 6px rgba(213,174,99,.55))}
+@keyframes trazar{to{stroke-dashoffset:0}}
+@keyframes letra{to{opacity:1;transform:none}}
+@keyframes ola{0%{opacity:1;transform:none}40%{transform:translateY(-4px);color:#B8923F}100%{opacity:1;transform:none}}
+/* Botones */
+.btn-oro{background:var(--grad-oro);background-size:200% 200%;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(213,174,99,.28)}
+.btn-oro::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-oro:hover::after{left:130%}
+.btn-oro:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 10px 26px rgba(213,174,99,.4)}
+.btn{transition:background .3s,color .2s,border-color .2s,transform .2s,box-shadow .3s}
+/* Hero */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#12305A 0%,var(--navy) 60%)}
+.hero .luz{position:absolute;width:640px;height:640px;left:calc(var(--mx,50%) - 320px);top:calc(var(--my,30%) - 320px);background:radial-gradient(circle,rgba(213,174,99,.16),transparent 60%);pointer-events:none;transition:left .25s ease-out,top .25s ease-out}
+.hero .rejilla{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000 30%,transparent 80%);pointer-events:none}
+.trazo{stroke-dasharray:1;stroke-dashoffset:1;animation:trazar 2.4s cubic-bezier(.65,0,.35,1) .4s forwards}
+.t2{animation-delay:.7s}.t3{animation-delay:1s}
+.brillo{stroke-dasharray:.08 .92;stroke-dashoffset:1;opacity:.9;filter:blur(1px);animation:corre 6s linear 2.8s infinite;visibility:hidden}
+@keyframes corre{0%{visibility:visible;stroke-dashoffset:1}100%{visibility:visible;stroke-dashoffset:0}}
+.chip .punto{width:8px;height:8px;border-radius:50%;background:#7FE0B4;box-shadow:0 0 0 0 rgba(127,224,180,.6);animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 8px rgba(127,224,180,0)}100%{box-shadow:0 0 0 0 rgba(127,224,180,0)}}
+.hero h1{max-width:none}.hero h1 .linea{display:block}
+.hero h1{background:linear-gradient(180deg,#fff 30%,#D9E1EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.entra{opacity:0;transform:translateY(22px);animation:letra .9s cubic-bezier(.2,.7,.2,1) forwards}
+.e1{animation-delay:.2s}.e2{animation-delay:.35s}.e3{animation-delay:.5s}.e4{animation-delay:.65s}.e5{animation-delay:.85s;transform:translateY(60px)}
+.escena{perspective:1400px}
+.laptop{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;border-color:#1F3354}
+.laptop::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,transparent 35%);pointer-events:none}
+.telefono{animation:flota 6s ease-in-out 2s infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-1deg)}}
+/* Revelado */
+.rev{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.visto{opacity:1;transform:none}
+.acordeon.rev .tarjeta-ind,.fila-pasos.rev .paso,.fila-planes.rev .plan{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rev.visto .tarjeta-ind,.rev.visto .paso,.rev.visto .plan{opacity:1;transform:none}
+.rev.visto>*:nth-child(2){transition-delay:.12s}.rev.visto>*:nth-child(3){transition-delay:.24s}.rev.visto>*:nth-child(4){transition-delay:.36s}
+/* Cifras */
+.cifra b{background:linear-gradient(180deg,var(--navy),#2A4E85);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifra{position:relative}
+.cifra::after{content:"";position:absolute;left:50%;bottom:-1px;width:0;height:2px;background:var(--grad-oro);transition:width .8s .2s,left .8s .2s}
+.visto .cifra::after{width:40%;left:30%}
+/* Pestañas */
+.pestanas button{transition:background .3s,color .3s}
+.pestanas button:hover:not([aria-selected=true]){color:var(--navy);background:#fff}
+.panel-func{background:linear-gradient(135deg,var(--navy) 0%,#0F2A50 100%)}
+.panel-func.cambia .txt>*,.panel-func.cambia .foto img{animation:aparece .6s cubic-bezier(.2,.7,.2,1) both}
+.panel-func.cambia .txt>*:nth-child(2){animation-delay:.06s}.panel-func.cambia .txt>*:nth-child(3){animation-delay:.12s}
+.panel-func.cambia .foto img{animation-name:sube;animation-delay:.1s}
+@keyframes aparece{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes sube{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.num-vista.cambia img{animation:sube .6s cubic-bezier(.2,.7,.2,1) both}
+/* Industrias */
+.industrias{background:radial-gradient(90% 60% at 80% 0%,#143462 0%,var(--navy) 60%)}
+.tarjeta-ind{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.tarjeta-ind .lienzo img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tarjeta-ind:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.tarjeta-ind:hover .lienzo img{transform:translateY(-14px) scale(1.02)}
+.acordeon.cambia .tarjeta-ind{animation:sube .6s cubic-bezier(.2,.7,.2,1) both}
+.acordeon.cambia .tarjeta-ind:nth-child(2){animation-delay:.08s}.acordeon.cambia .tarjeta-ind:nth-child(3){animation-delay:.16s}.acordeon.cambia .tarjeta-ind:nth-child(4){animation-delay:.24s}
+.lista-ind span{transition:background .3s,border-color .3s,color .3s}
+.lista-ind span:hover{background:rgba(213,174,99,.14);border-color:var(--oro);color:#fff}
+.cambio button{transition:background .3s,color .3s}
+/* Otros */
+.equipo{transition:border-color .3s,transform .3s}
+.equipo:hover{border-color:var(--oro);transform:translateY(-3px)}
+.paso .f img,.disp-foto .pc{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.paso:hover .f img{transform:translateY(-12px)}
+.disp-foto:hover .pc{transform:scale(1.02)}
+.disp-foto .cel{animation:flota 7s ease-in-out infinite}
+.plan{transition:transform .4s,box-shadow .4s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(8,26,51,.14)}
+.plan.destacado{background:linear-gradient(160deg,#12305A,var(--navy));position:relative;overflow:hidden}
+.plan.destacado::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1.5px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#F3DDA4 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 5s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes gira{to{--ang:360deg}}
+.final .caja{background:radial-gradient(80% 120% at 50% 100%,#163A6B 0%,var(--navy) 65%)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .entra,.rev,.rev *,.logo-txt i{opacity:1!important;transform:none!important}
+  .trazo,.logo svg.r path{stroke-dashoffset:0!important}
+  .brillo{display:none}
+}
 
-  /* catalogo */
-  .catalog{
-    display:grid; gap:24px;
-    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
-  }
-  .plan{
-    background:var(--surface); padding:34px 28px; display:flex; flex-direction:column; gap:18px;
-    border:1px solid var(--border); border-radius:26px; position:relative;
-  }
-  .plan-tier{
-    font-family:'Work Sans', sans-serif; font-size:0.72rem; letter-spacing:0.18em;
-    text-transform:uppercase; color:var(--gold); font-weight:600;
-  }
-  .plan h3{ font-size:1.4rem; font-weight:500; }
-  .icon-badge{
-    width:52px; height:52px; border-radius:50%; flex:none;
-    display:flex; align-items:center; justify-content:center;
-    background:color-mix(in srgb, var(--gold) 10%, transparent);
-    border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
-  }
-  .plan-icon{ width:24px; height:24px; color:var(--gold); }
-  .plan-tier-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .plan-featured{ border-color:var(--gold-soft); box-shadow:var(--shadow-hover); }
-  .plan-featured-badge{
-    position:absolute; z-index:2; top:-14px; left:50%; transform:translateX(-50%);
-    background:var(--gold-soft); color:#2c1f08; font-family:'Work Sans', sans-serif;
-    font-size:0.64rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-    padding:6px 16px; border-radius:999px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,0.2);
-  }
-  .plan-price{
-    font-family:'Jost', sans-serif; font-size:1.9rem; font-weight:600; color:var(--heading);
-  }
-  .price-from{
-    display:block; font-family:'Work Sans', sans-serif; font-size:0.62rem; font-weight:600;
-    letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim);
-  }
-  .price-period{ font-size:1rem; font-weight:500; color:var(--text-dim); }
-  .plan-note{
-    font-size:0.82rem; color:var(--text-dim); border-top:1px solid var(--border);
-    padding-top:14px; margin-top:-4px;
-  }
-  .plan-desc{ color:var(--text-dim); font-size:0.92rem; }
-  .plan ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .plan li{
-    font-size:0.9rem; color:var(--text-dim); padding-left:18px; position:relative;
-  }
-  .plan li::before{
-    content:"—"; position:absolute; left:0; color:var(--gold); font-weight:600;
-  }
-  .plan-clickable{ cursor:pointer; }
-  .plan-video-hint{
-    margin-top:auto; padding-top:16px; border-top:1px solid var(--border);
-    font-size:0.78rem; letter-spacing:0.06em; color:var(--gold); font-weight:600;
-    display:flex; align-items:center; gap:6px; transition:color 0.25s ease, gap 0.25s ease;
-  }
-  .plan-clickable:hover .plan-video-hint{ color:var(--heading); gap:10px; }
-  .pv-tag{
-    font-size:0.6rem; padding:2px 8px; border:1px solid var(--border); border-radius:20px;
-    color:var(--text-dim); flex:none; white-space:nowrap;
-  }
+/* ===== Intro ===== */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff}
+#intro .i-panel{position:absolute;left:0;right:0;height:50.5%;background:radial-gradient(120% 100% at 50% 100%,#12305A 0%,#081A33 70%);transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#intro .i-arriba{top:0}
+#intro .i-abajo{bottom:0;background:radial-gradient(120% 100% at 50% 0%,#12305A 0%,#081A33 70%)}
+#intro .i-centro{position:relative;display:flex;flex-direction:column;align-items:center;transition:opacity .5s,transform .8s cubic-bezier(.77,0,.18,1)}
+#intro .i-centro::before{content:"";position:absolute;width:420px;height:420px;left:50%;top:40%;transform:translate(-50%,-50%) scale(.4);background:radial-gradient(circle,rgba(213,174,99,.28),transparent 62%);opacity:0;animation:halo 2.2s ease-out .5s forwards;pointer-events:none}
+@keyframes halo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#intro .i-r{width:96px;height:142px;overflow:visible;filter:drop-shadow(0 0 0 rgba(213,174,99,0));animation:resplandor 1.2s ease 1.5s forwards}
+#intro .i-r path{stroke-dasharray:1;stroke-dashoffset:1;animation:trazar 1.3s cubic-bezier(.65,0,.35,1) .2s forwards}
+#intro .i-r path+path{animation-delay:.55s}
+@keyframes resplandor{50%{filter:drop-shadow(0 0 18px rgba(243,221,164,.8))}100%{filter:drop-shadow(0 0 6px rgba(213,174,99,.35))}}
+#intro .i-marca{display:flex;gap:.5em;margin-top:26px;font:500 38px "Jost",sans-serif;letter-spacing:0}
+#intro .i-marca i{font-style:normal;opacity:0;transform:translateY(14px);filter:blur(6px);animation:letraIntro .8s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .i-marca i:nth-child(1){animation-delay:1.1s}#intro .i-marca i:nth-child(2){animation-delay:1.18s}#intro .i-marca i:nth-child(3){animation-delay:1.26s}#intro .i-marca i:nth-child(4){animation-delay:1.34s}#intro .i-marca i:nth-child(5){animation-delay:1.42s}
+@keyframes letraIntro{to{opacity:1;transform:none;filter:none}}
+#intro .i-linea{width:180px;height:1px;margin:18px 0 14px;background:linear-gradient(90deg,transparent,#F3DDA4,transparent);transform:scaleX(0);animation:abrir .9s cubic-bezier(.65,0,.35,1) 1.6s forwards}
+@keyframes abrir{to{transform:scaleX(1)}}
+#intro .i-lema{font-size:15px;letter-spacing:.08em;color:#c4cddb;opacity:0;animation:letra .8s ease 1.9s forwards}
+#intro .i-saltar{position:absolute;right:24px;bottom:24px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#c4cddb;border-radius:999px;padding:8px 16px;font:500 13px "Work Sans",sans-serif;cursor:pointer;opacity:0;animation:letra .6s ease .8s forwards;transition:opacity .3s}
+#intro .i-saltar:hover{border-color:var(--oro);color:#fff}
+#intro.sale .i-centro{opacity:0;transform:scale(.9) translateY(-10px)}
+#intro.sale .i-arriba{transform:translateY(-101%);transition-delay:.25s}
+#intro.sale .i-abajo{transform:translateY(101%);transition-delay:.25s}
+#intro.sale .i-saltar{opacity:0!important}
+#intro.fuera{display:none}
+html.con-intro body{overflow:hidden}
+html.con-intro .entra,html.con-intro .trazo,html.con-intro .brillo,html.con-intro .logo svg.r path,html.con-intro .logo-txt i,html.con-intro .telefono{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 
-  .catalog-note{
-    margin-top:28px; font-size:0.9rem; color:var(--text-dim);
-  }
-  .catalog-note b{ color:var(--heading); font-weight:600; }
+/* ===== Tema azul, sin redondeos (60-30-10) ===== */
+:root{
+  --navy:#081A33;          /* 60 %: fondo dominante */
+  --fondo2:#0B2140;        /* bandas alternas (análogo, un paso más claro) */
+  --navy2:#10294D;         /* 30 %: superficies */
+  --sup2:#163463;
+  --oro:#D5AE63; --oro2:#E2C07F;   /* 10 %: acento complementario cálido */
+  --tinta:#F3EFE6;         /* marfil: blanco cálido que armoniza con el oro */
+  --gris:#A9B6CB;          /* texto secundario: azul acero desaturado */
+  --linea:rgba(213,174,99,.18);
+  --crema:#10294D;
+  --menta:#0F3A45; --arena:#2A2415; --cielo:#18325E;  /* paneles: turquesa y azul análogos + bronce */
+}
+*,*::before,*::after{border-radius:0!important}
+.chip .punto{border-radius:50%!important}
+body{background:var(--navy);color:var(--tinta)}
+.envoltura{position:relative}
+.aviso-prop{background:var(--oro);color:var(--navy)}
+header{background:rgba(8,26,51,.86);border-bottom:1px solid var(--linea)}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo-txt{color:var(--tinta)}
+nav.menu a{color:var(--gris)} nav.menu a:hover{color:var(--tinta)}
+.entrar{color:var(--tinta)}
+.btn-linea{border-color:rgba(243,239,230,.45);color:var(--tinta)}
+.btn-linea:hover{background:var(--tinta);color:var(--navy)}
+.btn-oro{color:#0A1A30}
+/* Bloques a ancho completo */
+.hero-wrap{padding:0}
+.hero-wrap>.envoltura,.final>.envoltura{width:100%}
+.hero{background:radial-gradient(90% 70% at 50% 0%,#14365F 0%,var(--navy) 65%);border-bottom:1px solid var(--linea)}
+.cifras{background:var(--navy)}
+.cifra b{background:linear-gradient(180deg,#F7E6BC,#C89B48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.funciones{background:var(--navy)}
+.pestanas{background:var(--navy2);border:1px solid var(--linea);padding:4px}
+.pestanas button{color:var(--gris)}
+.pestanas button:hover:not([aria-selected=true]){background:var(--sup2);color:var(--tinta)}
+.pestanas button[aria-selected=true]{background:var(--oro);color:var(--navy)}
+.panel-func{background:linear-gradient(135deg,var(--navy2) 0%,#0D2445 100%);border:1px solid var(--linea)}
+.panel-func .foto{background:#0C2142}
+.industrias{width:100%;background:radial-gradient(80% 60% at 85% 0%,#163A6B 0%,var(--fondo2) 60%);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.tarjeta-ind{background:var(--navy2);border:1px solid var(--linea)}
+.tarjeta-ind:hover{border-color:rgba(213,174,99,.5)}
+.cambio{background:var(--navy2);border:1px solid var(--linea)}
+.dispositivos{background:var(--navy)}
+.equipo{background:var(--navy2)}
+.disp-foto{background:linear-gradient(160deg,var(--cielo),var(--navy2));border:1px solid var(--linea)}
+.pasos{background:var(--fondo2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.paso{background:var(--navy2);border:1px solid var(--linea)}
+.paso:nth-child(1) .f{background:linear-gradient(180deg,transparent,rgba(63,167,160,.12))}
+.paso:nth-child(2) .f{background:linear-gradient(180deg,transparent,rgba(213,174,99,.12))}
+.paso:nth-child(3) .f{background:linear-gradient(180deg,transparent,rgba(110,150,220,.14))}
+.numeros{background:var(--navy);padding-top:100px}
+.num-lista button b{color:var(--tinta)}
+.num-lista button[aria-selected=true]{background:var(--navy2);border-left-color:var(--oro)}
+.num-lista button:hover:not([aria-selected=true]){background:rgba(16,41,77,.5)}
+.num-vista{background:linear-gradient(160deg,var(--cielo),var(--navy2));border:1px solid var(--linea)}
+.planes{background:var(--fondo2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.plan{background:var(--navy2);border:1px solid var(--linea);color:var(--tinta)}
+.plan .precio small,.plan .nota{color:var(--gris)}
+.plan.destacado{background:linear-gradient(160deg,#173C70,var(--navy2));border-color:rgba(213,174,99,.45)}
+.plan:hover{box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.video{background:var(--navy)}
+.marco-video{border:1px solid var(--linea);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.final{padding:0}
+.final .caja{background:radial-gradient(70% 120% at 50% 100%,#1A4278 0%,var(--fondo2) 65%);border-top:1px solid var(--linea)}
+footer{background:#06142A;border-top:1px solid var(--linea);color:var(--gris)}
+.pie a:hover{color:var(--tinta)}
+.laptop,.telefono,.disp-foto .cel,.paso .f img.cel,.tarjeta-ind .lienzo img.cel,.num-vista img.cel,.panel-func .foto img.cel{border-color:#050F1F}
+.progreso{background:linear-gradient(90deg,#3FA7A0,var(--oro))}
+@media (max-width:560px){.hero,.industrias{border-radius:0}}
 
-  /* why */
-  .why-grid{
-    display:grid; gap:22px; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
-  }
-  .why{ padding:28px 26px; border:1px solid var(--border); border-radius:22px; background:var(--surface); }
-  .why h3{ font-size:1.2rem; margin-bottom:10px; font-weight:500; }
-  .why p{ color:var(--text-dim); font-size:0.94rem; }
-  .why .mark{
-    font-family:'Jost', sans-serif; font-size:1rem; color:var(--gold);
-    font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px;
-    letter-spacing:0.14em; text-transform:uppercase; font-style:normal;
-  }
-  .why .mark::before{
-    content:''; width:7px; height:7px; border-radius:50%; background:var(--gold); flex:none;
-  }
-
-  /* use cases (Mis ideas) */
-  .usecase-grid{
-    display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(170px,1fr));
-    grid-column:1 / -1;
-  }
-  .usecase{ padding:22px 20px; border:1px solid var(--border); border-radius:20px; background:var(--surface); }
-  .usecase-num{
-    width:28px; height:28px; border-radius:50%; flex:none;
-    display:flex; align-items:center; justify-content:center; margin-bottom:12px;
-    font-family:'Jost', sans-serif; font-size:0.74rem; font-weight:600; color:var(--gold);
-    background:color-mix(in srgb, var(--gold) 10%, transparent);
-    border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
-  }
-  .usecase h3{ font-size:1.04rem; margin-bottom:7px; font-weight:500; color:var(--heading); }
-  .usecase p{ color:var(--text-dim); font-size:0.86rem; }
-
-  /* contact */
-  .contact-panel{
-    display:grid; gap:48px; grid-template-columns:1fr;
-  }
-  @media (min-width:860px){ .contact-panel{ grid-template-columns:1fr 1.15fr; } }
-  .contact-copy h2{ font-size:2.1rem; }
-  .contact-copy p{ margin-top:16px; color:var(--text-dim); }
-  .contact-copy .mini-note{
-    margin-top:26px; font-size:0.84rem; color:var(--text-dim);
-    border-left:2px solid var(--gold); padding-left:14px; line-height:1.6;
-  }
-  form{
-    display:flex; flex-direction:column; gap:20px;
-    background:var(--surface); border:1px solid var(--border); border-radius:26px; padding:32px;
-    box-shadow:var(--shadow-sm);
-  }
-  .field label{
-    display:block; font-size:0.76rem; font-weight:600; color:var(--muted); margin-bottom:8px;
-    text-transform:uppercase; letter-spacing:0.1em;
-  }
-  .field input, .field textarea{
-    width:100%; border:1px solid var(--border); padding:12px 16px;
-    background:var(--bg); color:var(--text); font-family:'Work Sans', sans-serif; font-size:1rem;
-    border-radius:14px; transition:border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .field textarea{ min-height:100px; resize:vertical; }
-  .field input:focus, .field textarea:focus{
-    outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(138,106,38,0.16);
-  }
-  .form-actions{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:6px; }
-  .form-status{ font-size:0.85rem; color:var(--text-dim); }
-
-  footer{
-    border-top:1px solid var(--border); padding-block:40px; margin-top:64px;
-  }
-  .footer-row{
-    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
-    font-size:0.8rem; color:var(--text-dim);
-  }
-  .footer-brand{ display:flex; align-items:center; gap:10px; letter-spacing:0.08em; }
-  .footer-social{ display:flex; flex-wrap:wrap; gap:20px; text-transform:uppercase; letter-spacing:0.08em; font-size:0.72rem; }
-  .footer-social a{ text-decoration:none; color:var(--text-dim); transition:color 0.2s ease; }
-  .footer-social a:hover{ color:var(--gold); }
-
-  /* ---------- Independent pages ---------- */
-  .page{ display:none; opacity:1; }
-  .page.active{ display:block; animation:pageFadeIn 0.7s ease; }
-  .page.hide-out{ opacity:0; transition:opacity 0.5s ease; }
-  @keyframes pageFadeIn{ from{ opacity:0; } to{ opacity:1; } }
-
-  /* ---------- Video modal ---------- */
-  .video-modal{
-    position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
-    padding:24px; opacity:0; pointer-events:none; transition:opacity 0.35s ease;
-  }
-  .video-modal.open{ opacity:1; pointer-events:auto; }
-  .video-modal-backdrop{
-    position:absolute; inset:0; background:rgba(14,12,18,0.82); backdrop-filter:blur(6px);
-  }
-  .video-modal-content{
-    position:relative; z-index:1; width:min(720px, 100%); background:var(--dark-bg);
-    border:1px solid var(--dark-border); border-radius:20px; padding:28px;
-    opacity:0; transition:opacity 0.25s ease;
-  }
-  .video-modal.open .video-modal-content{ opacity:1; }
-  .video-modal-close{
-    position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%;
-    background:rgba(245,243,236,0.08); border:1px solid var(--dark-border); color:var(--dark-text);
-    font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition:background 0.25s ease, transform 0.25s ease;
-  }
-  .video-modal-close:hover{ background:rgba(245,243,236,0.16); }
-  .video-modal-label{
-    font-family:'Jost', sans-serif; font-size:1.3rem; color:var(--gold-soft);
-    margin-bottom:18px; padding-right:40px;
-  }
-  .video-modal-frame{
-    position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
-    background:#0a090c; display:flex; align-items:center; justify-content:center;
-  }
-  .video-modal-frame video{ width:100%; height:100%; object-fit:cover; display:block; }
-  .video-modal-placeholder{
-    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:12px; color:var(--dark-text-dim); text-align:center; padding:24px;
-  }
-  .video-modal-placeholder-icon{
-    width:52px; height:52px; border-radius:50%; border:1px solid var(--dark-border);
-    display:flex; align-items:center; justify-content:center; color:var(--gold-soft); font-size:1rem;
-  }
-  .video-modal-frame.has-video .video-modal-placeholder{ display:none; }
-  .video-modal-actions{ display:flex; gap:12px; margin-top:20px; }
-  .video-modal-actions .btn{ flex:1; padding:14px 18px; }
-  .video-cta-crear{ background:var(--brand-gradient); color:#141210; border-color:transparent; }
-  .video-cta-crear:hover{ filter:brightness(1.08); }
-  .video-cta-consulta{ background:transparent; color:var(--dark-text); border-color:var(--dark-border); }
-  .video-cta-consulta:hover{ border-color:var(--gold-soft); color:var(--gold-soft); }
-  .video-modal-kicker{ display:block; font-family:'Work Sans', sans-serif; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--dark-text-dim); margin-bottom:4px; }
-  .video-modal-note{ margin-top:12px; text-align:center; font-size:0.85rem; color:var(--dark-text-dim); }
-  @media (max-width:520px){ .video-modal-content{ padding:22px 18px; } .video-modal-close{ width:42px; height:42px; top:12px; right:12px; } .video-modal-actions{ flex-direction:column; gap:10px; } }
-  .video-modal-content{ max-height:calc(100vh - 24px); overflow-y:auto; }
-  .video-modal-frame.vertical{ aspect-ratio:9/16; width:auto; height:min(56vh, 600px); max-width:100%; margin:0 auto; }
-  .video-modal-frame video{ object-fit:contain; }
-
-  /* ---------- Price base (costo de creación) ---------- */
-  .price-base{
-    max-width:460px; margin:0 auto 56px; text-align:center;
-    padding:36px 32px; border:1px solid var(--gold-soft); border-radius:28px;
-    background:linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--surface)), var(--surface));
-    box-shadow:var(--shadow-hover); position:relative;
-  }
-  .price-base-tag{
-    display:inline-block; font-family:'Work Sans', sans-serif; font-size:0.68rem; font-weight:700;
-    letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);
-  }
-  .price-base-amount{
-    font-family:'Jost', sans-serif; font-size:2.6rem; font-weight:600; color:var(--heading);
-    line-height:1.1; margin-top:12px;
-  }
-  .price-base-amount span{ color:var(--gold); }
-  .price-base-note{ margin-top:12px; color:var(--text-dim); font-size:0.92rem; max-width:34ch; margin-inline:auto; }
-  .price-base-connector{
-    margin-top:18px; padding-top:16px; border-top:1px dashed var(--border);
-    font-family:'Work Sans', sans-serif; font-size:0.74rem; font-weight:700; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--text-dim);
-  }
-  .price-base-compact{ max-width:360px; padding:22px 28px; margin-bottom:36px; }
-  .price-base-compact .price-base-amount{ font-size:1.9rem; margin-top:8px; }
-  .price-base-compact .price-base-connector{ margin-top:12px; padding-top:12px; }
-
-  /* ---------- Plan detail (uno a uno) ---------- */
-  .plan-detail{
-    display:flex; flex-direction:column; gap:36px; margin-bottom:60px; align-items:center;
-  }
-  .plan-detail:last-of-type{ margin-bottom:0; }
-  @media (min-width:860px){
-    .plan-detail{ flex-direction:row; gap:56px; align-items:center; }
-    .plan-detail-reverse{ flex-direction:row-reverse; }
-  }
-  .plan-detail-info{ flex:1 1 0; min-width:0; width:100%; }
-  .plan-detail-info .plan-price{ margin-top:14px; }
-  .plan-detail-info .plan-desc{ margin-top:6px; }
-  .plan-detail-info ul{ list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .plan-detail-info li{ font-size:0.92rem; color:var(--text-dim); padding-left:18px; position:relative; }
-  .plan-detail-info li::before{ content:"—"; position:absolute; left:0; color:var(--gold); font-weight:600; }
-  .plan-detail-info .plan-note{ border-top:1px solid var(--border); padding-top:14px; margin-top:18px; font-size:0.84rem; color:var(--text-dim); }
-  .plan-detail-tag{
-    font-size:0.6rem; padding:3px 10px; border-radius:999px; font-weight:700; letter-spacing:0.06em;
-    text-transform:uppercase; background:var(--gold-soft); color:#2c1f08; flex:none;
-  }
-  .plan-detail-cta{ margin-top:24px; display:inline-flex; }
-  .plan-detail-acciones{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .plan-detail-acciones .plan-detail-cta{ margin-top:0; }
-  .plan-notas{ margin-top:8px; }
-  .plan-compare-head{ margin-top:4px; }
-
-  .plan-reel{
-    position:relative; flex:1 1 0; width:100%; max-width:440px; aspect-ratio:4/3; border-radius:22px;
-    overflow:hidden; border:1px solid var(--border); background:var(--surface); cursor:pointer;
-    box-shadow:var(--shadow-sm); transition:box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  }
-  .plan-reel:hover{ box-shadow:var(--shadow-hover); border-color:var(--gold-soft); transform:translateY(-3px); }
-  .plan-reel img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top;
-    opacity:0; animation:reelCycle 12s infinite;
-  }
-  .plan-reel img:nth-of-type(1){ animation-delay:0s; }
-  .plan-reel img:nth-of-type(2){ animation-delay:3s; }
-  .plan-reel img:nth-of-type(3){ animation-delay:6s; }
-  .plan-reel img:nth-of-type(4){ animation-delay:9s; }
-  @keyframes reelCycle{
-    0%{ opacity:0; }
-    4%{ opacity:1; }
-    21%{ opacity:1; }
-    25%{ opacity:0; }
-    100%{ opacity:0; }
-  }
-  .plan-reel-badge{
-    position:absolute; bottom:14px; right:14px; z-index:1; display:flex; align-items:center; gap:7px;
-    background:rgba(14,12,18,0.72); color:#f5f3ec; padding:6px 13px; border-radius:999px;
-    font-size:0.76rem; backdrop-filter:blur(4px); pointer-events:none;
-  }
-  .reel-dot{
-    width:7px; height:7px; border-radius:50%; background:#e8543f; flex:none; display:block;
-    animation:reelDotPulse 1.6s ease-in-out infinite;
-  }
-  @keyframes reelDotPulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
-
-  /* ---------- Image lightbox ---------- */
-  .image-lightbox{
-    position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
-    padding:24px; opacity:0; pointer-events:none; transition:opacity 0.35s ease;
-  }
-  .image-lightbox.open{ opacity:1; pointer-events:auto; }
-  .image-lightbox-backdrop{ position:absolute; inset:0; background:rgba(14,12,18,0.86); backdrop-filter:blur(6px); }
-  .image-lightbox-content{
-    position:relative; z-index:1; max-width:min(880px, 92vw); display:flex; flex-direction:column;
-    align-items:center; gap:14px; opacity:0; transition:opacity 0.25s ease;
-  }
-  .image-lightbox.open .image-lightbox-content{ opacity:1; }
-  .image-lightbox-content img{
-    max-width:100%; max-height:76vh; border-radius:14px; display:block; box-shadow:0 20px 60px rgba(0,0,0,0.45);
-  }
-  .image-lightbox-close{
-    position:absolute; top:-18px; right:-18px; width:36px; height:36px; border-radius:50%; flex:none;
-    background:rgba(245,243,236,0.1); border:1px solid rgba(245,243,236,0.2); color:#f5f3ec;
-    font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition:background 0.25s ease;
-  }
-  .image-lightbox-close:hover{ background:rgba(245,243,236,0.2); }
-  .image-lightbox-nav{
-    position:absolute; top:45%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; flex:none;
-    background:rgba(245,243,236,0.1); border:1px solid rgba(245,243,236,0.2); color:#f5f3ec;
-    font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition:background 0.25s ease, transform 0.15s ease;
-  }
-  .image-lightbox-nav:hover{ background:rgba(245,243,236,0.2); }
-  .image-lightbox-prev{ left:-54px; }
-  .image-lightbox-next{ right:-54px; }
-  .image-lightbox-caption{ color:rgba(245,243,236,0.72); font-size:0.86rem; text-align:center; }
-  @media (max-width:860px){
-    .image-lightbox-prev{ left:6px; }
-    .image-lightbox-next{ right:6px; }
-    .image-lightbox-close{ top:6px; right:6px; }
-  }
-
-  /* ---------- Entry gate ---------- */
-  .gate{
-    position:fixed; inset:0; z-index:100;
-    background:
-      radial-gradient(ellipse 52% 44% at 12% -6%, rgba(213,174,99,0.18), transparent 60%),
-      radial-gradient(ellipse 48% 40% at 92% 104%, rgba(213,174,99,0.10), transparent 60%),
-      #0b0b10;
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:30px;
-    transition:opacity 0.6s ease;
-    padding:70px 24px 40px;
-    overflow-y:auto;
-  }
-  .gate.gate-hide{ opacity:0; pointer-events:none; }
-  .gate-content{ position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:30px; max-width:560px; width:100%; margin:auto; }
-  .gate.gate-wide .gate-content{ max-width:960px; }
-  .gate-lockup{ display:flex; align-items:center; gap:13px; flex:none; }
-  .gate-lockup .logo-mark{ color:var(--gold-soft); width:30px; height:44px; }
-  .gate-lockup .brand-word{ color:#f5f3ec; font-size:1.3rem; }
-  .gate-headline{
-    font-family:'Jost', sans-serif; font-weight:400; font-size:clamp(2.3rem, 6vw, 3.4rem);
-    line-height:1.1; color:#f5f3ec; text-align:center; margin:0;
-  }
-  .grad-text{
-    background:var(--brand-gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .gate-sub{
-    color:#aba592; font-size:1.02rem; text-align:center; max-width:42ch; line-height:1.6; margin:0;
-  }
-  .gate-btn{
-    font-family:'Work Sans', sans-serif; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
-    color:#f0ece0; background:transparent; border:1px solid rgba(245,243,236,0.22);
-    border-radius:999px; padding:14px 26px; cursor:pointer; font-weight:600;
-    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-  }
-  .gate-btn:hover{ border-color:var(--gold-soft); color:var(--gold-soft); background:rgba(245,243,236,0.06); }
-  .gate-btn-primary{ background:var(--gold-soft); color:#2c1f08; border-color:transparent; }
-  .gate-btn-primary:hover{ background:#e2c184; color:#2c1f08; border-color:transparent; }
-
-  /* ---------- Gate interactive flow ---------- */
-  .gate-flow{ display:flex; flex-direction:column; align-items:center; width:100%; }
-  .gate-step{ display:none; flex-direction:column; align-items:center; gap:24px; width:100%; }
-  .gate-step.active{ display:flex; animation:stepFadeIn 0.5s ease; }
-  @keyframes stepFadeIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
-
-  .think-orb{
-    position:relative; width:120px; height:120px; border-radius:50%;
-    border:none; cursor:pointer; padding:0; flex:none; background:transparent;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .think-orb::before{
-    content:''; position:absolute; inset:2px; border-radius:50%;
-    background:radial-gradient(circle, rgba(213,174,99,0.3), transparent 70%);
-    filter:blur(10px);
-    animation:orbGlow 3.6s ease-in-out infinite;
-    transition:opacity 0.25s ease;
-  }
-  .think-orb:hover::before{ opacity:1.3; }
-  .think-orb canvas{ position:relative; z-index:1; display:block; }
-  @keyframes orbGlow{ 0%,100%{ opacity:0.75; transform:scale(1); } 50%{ opacity:1; transform:scale(1.08); } }
-  .gate-hint{ color:#8b8575; font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase; margin:0; font-weight:600; }
-
-  .income-grid{
-    display:grid; grid-template-columns:repeat(2, minmax(150px,1fr)); gap:14px; width:100%; max-width:420px;
-  }
-  .income-grid-3{
-    grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); max-width:560px;
-  }
-  .income-chip{
-    display:flex; flex-direction:column; align-items:flex-start; gap:16px;
-    font-family:'Work Sans', sans-serif; text-align:left; position:relative;
-    color:#f0ece0; background:rgba(245,243,236,0.03); border:1px solid rgba(245,243,236,0.18);
-    border-radius:20px; padding:20px 18px; cursor:pointer;
-    transition:border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-  }
-  .income-chip:hover{ border-color:var(--gold-soft); transform:translateY(-3px); }
-  .income-chip.selected{
-    background:color-mix(in srgb, var(--gold-soft) 14%, rgba(245,243,236,0.03));
-    border-color:var(--gold-soft);
-  }
-  .income-bars{ display:flex; align-items:flex-end; gap:4px; height:26px; }
-  .income-bars i{ display:block; width:5px; border-radius:3px; background:rgba(245,243,236,0.16); font-style:normal; transition:background 0.2s ease; }
-  .income-bars i:nth-child(1){ height:11px; }
-  .income-bars i:nth-child(2){ height:18px; }
-  .income-bars i:nth-child(3){ height:26px; }
-  .income-bars i.lit{ background:var(--gold-soft); }
-  .income-label{ font-size:0.9rem; font-weight:600; color:#f0ece0; transition:color 0.2s ease; }
-  .income-chip.selected .income-label{ color:var(--gold-soft); }
-
-  .gate-price-base{
-    display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center;
-    padding:18px 26px; border:1px solid rgba(245,243,236,0.16); border-radius:18px;
-    background:rgba(245,243,236,0.04); margin-bottom:4px; width:100%; max-width:360px;
-  }
-  .gate-price-base span{ font-family:'Work Sans', sans-serif; font-size:0.64rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#aba592; }
-  .gate-price-base strong{ font-family:'Jost', sans-serif; font-size:1.5rem; color:var(--gold-soft); font-weight:600; }
-  .gate-price-base small{ color:#aba592; font-size:0.76rem; max-width:34ch; }
-  .gate-plans{ display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); width:100%; }
-  .gate-plan{
-    background:rgba(245,243,236,0.03); border:1px solid rgba(245,243,236,0.14); border-radius:22px;
-    padding:22px 20px; text-align:left; display:flex; flex-direction:column; gap:10px; position:relative;
-    transition:border-color 0.25s ease, transform 0.25s ease;
-  }
-  .gate-plan:hover{ border-color:var(--gold-soft); transform:translateY(-4px); }
-  .gate-plan-featured{ border-color:var(--gold-soft); }
-  .gate-plan-featured-badge{
-    position:absolute; z-index:2; top:-12px; left:50%; transform:translateX(-50%);
-    background:var(--gold-soft); color:#2c1f08; font-family:'Work Sans', sans-serif;
-    font-size:0.6rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-    padding:5px 14px; border-radius:999px; white-space:nowrap;
-  }
-  .gate-plan .gp-tier{ font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-soft); font-weight:600; }
-  .gate-plan .gp-price{ font-family:'Jost', sans-serif; font-size:1.3rem; color:#f5f3ec; font-weight:600; margin:0; }
-  .gate-plan .gp-desc{ color:#aba592; font-size:0.84rem; margin:0; }
-  .gp-motion{
-    height:76px; border:1px solid rgba(245,243,236,0.12); border-radius:14px; background:rgba(0,0,0,0.22);
-    position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:0 16px;
-  }
-  .gp-cloud{ display:flex; align-items:center; gap:12px; }
-  .gp-cloud svg{ width:24px; height:24px; color:#aba592; flex:none; }
-  .gp-cloud-dots{ display:flex; gap:5px; }
-  .gp-cloud-dot{ width:5px; height:5px; border-radius:50%; background:var(--gold-soft); opacity:0.2; animation:gpDotPulse 1.4s ease-in-out infinite; }
-  .gp-cloud-dot:nth-child(2){ animation-delay:0.2s; }
-  .gp-cloud-dot:nth-child(3){ animation-delay:0.4s; }
-  @keyframes gpDotPulse{ 0%,100%{ opacity:0.2; } 50%{ opacity:1; } }
-  .gp-multi{ display:flex; align-items:center; gap:18px; }
-  .gp-multi-icon{ width:22px; height:22px; flex:none; animation:gpCycle 2.4s steps(1) infinite; color:#aba592; }
-  .gp-multi-icon:nth-child(1){ animation-delay:0s; }
-  .gp-multi-icon:nth-child(2){ animation-delay:0.8s; }
-  .gp-multi-icon:nth-child(3){ animation-delay:1.6s; }
-  @keyframes gpCycle{ 0%{ color:var(--gold-soft); } 33%{ color:#aba592; } 100%{ color:#aba592; } }
-
-  .industry-pills{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:640px; }
-  .industry-pill{
-    font-family:'Work Sans', sans-serif; font-size:0.8rem; font-weight:600;
-    color:#cfc9ba; background:transparent; border:1px solid rgba(245,243,236,0.18);
-    border-radius:999px; padding:9px 18px; cursor:pointer;
-    transition:border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-  }
-  .industry-pill:hover{ border-color:var(--gold-soft); color:var(--gold-soft); }
-  .industry-pill.active{ background:var(--gold-soft); color:#2c1f08; border-color:transparent; }
-  .industry-help{ color:#aba592; font-size:0.94rem; text-align:center; max-width:48ch; min-height:3em; margin:0; }
-
-  .gate-skip{
-    position:absolute; top:20px; right:24px; z-index:2;
-    font-family:'Work Sans', sans-serif; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
-    color:#8b8575; text-decoration:none; font-weight:600;
-    transition:color 0.2s ease;
-  }
-  .gate-skip:hover{ color:var(--gold-soft); }
-
-  /* ---------- Card hover (modern depth + lift) ---------- */
-  .plan{ box-shadow:var(--shadow-sm); transition:border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
-  .plan:hover{ border-color:var(--gold-soft); transform:translateY(-5px); box-shadow:var(--shadow-hover); }
-  .plan-featured:hover{ transform:translateY(-5px); }
-  .step, .why, .usecase{
-    box-shadow:var(--shadow-sm);
-    transition:border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .step:hover, .why:hover, .usecase:hover{
-    border-color:var(--gold-soft); transform:translateY(-4px); box-shadow:var(--shadow-hover);
-  }
-  .icon-badge, .step .num, .usecase-num{ transition:transform 0.25s ease, background 0.25s ease; }
-  .plan:hover .icon-badge{ transform:scale(1.08); background:color-mix(in srgb, var(--gold) 18%, transparent); }
-  .step:hover .num{ transform:scale(1.08); background:color-mix(in srgb, var(--gold) 18%, transparent); }
-  .usecase:hover .usecase-num{ transform:scale(1.1); background:color-mix(in srgb, var(--gold) 18%, transparent); }
-
-  /* ---------- Plan highlight (arrival from income step) ---------- */
-  .plan-pulse{ animation:planPulse 2s ease; }
-  @keyframes planPulse{
-    0%{ box-shadow:var(--shadow-sm); border-color:var(--border); }
-    25%{ box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent), var(--shadow-hover); border-color:var(--gold-soft); }
-    70%{ box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent), var(--shadow-hover); border-color:var(--gold-soft); }
-    100%{ box-shadow:var(--shadow-sm); border-color:var(--border); }
-  }
-
-  /* ---------- Button + pill micro-interactions ---------- */
-  .btn{ transition:opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
-  .btn:hover{ transform:translateY(-1px) scale(1.02); }
-  .btn:active{ transform:translateY(0) scale(0.98); }
-  .income-chip, .industry-pill, .gate-btn{ transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease; }
-  .income-chip:hover, .industry-pill:hover, .gate-btn:hover{ transform:translateY(-1px); }
-
-  /* ---------- Scroll reveal ---------- */
-  .reveal{
-    opacity:0; transform:translateY(24px);
-    transition:opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);
-    will-change:opacity, transform;
-  }
-  .reveal.in-view{ opacity:1; transform:translateY(0); }
-
-  /* ---------- Cursor spotlight on cards ---------- */
-  .usecase, .why, .step, .gate-plan{ position:relative; }
-  .plan::before, .usecase::before, .why::before, .step::before, .gate-plan::before, .income-chip::before{
-    content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
-    opacity:0; transition:opacity 0.45s ease;
-    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--gold) 16%, transparent), transparent 72%);
-  }
-  .plan:hover::before, .usecase:hover::before, .why:hover::before, .step:hover::before, .gate-plan:hover::before, .income-chip:hover::before{ opacity:1; }
-  .plan > :not(.plan-featured-badge), .usecase > *, .why > *, .step > *, .gate-plan > :not(.gate-plan-featured-badge), .income-chip > *{ position:relative; z-index:1; }
+/* ===== Ajustes UI/UX Pro Max ===== */
+h1,h2,.paso h3,.panel-func h3,.plan h3,.tarjeta-ind h3,.disp-grid h2,.cab-ind h2,.final h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.005em}
+.hero h1{font-weight:600;line-height:1.08}
+.cifra b,.plan .precio{font-family:"Playfair Display",Georgia,serif}
+.intro,.panel-func p,.tarjeta-ind p,.paso p{max-width:62ch}
+.saltar-contenido{position:absolute;left:12px;top:-60px;z-index:200;background:var(--oro);color:var(--navy);padding:10px 16px;font-weight:600;text-decoration:none}
+.saltar-contenido:focus{top:12px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+button,summary,a{cursor:pointer}
+section[id]{scroll-margin-top:80px}
+/* Glass ligero en elementos flotantes */
+.chip,.pestanas,.cambio{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(16,41,77,.55)}
+header{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+/* Íconos */
+.ico{width:24px;height:24px;flex:0 0 auto;color:var(--oro)}
+/* Confianza */
+.confianza{background:var(--fondo2);border-bottom:1px solid var(--linea)}
+.fila-confianza{display:grid;grid-template-columns:repeat(4,1fr)}
+.sello{display:flex;gap:14px;align-items:flex-start;padding:28px 22px}
+.sello+.sello{border-left:1px solid var(--linea)}
+.sello b{display:block;font-weight:600;font-size:15px;color:var(--tinta)}
+.sello span{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+.equipo .ico{margin-bottom:12px}
+/* Escalonado con ligero rebote en tarjetas */
+.acordeon.rev .tarjeta-ind,.fila-pasos.rev .paso,.fila-planes.rev .plan{transform:translateY(16px) scale(.96);transition:opacity .45s ease-out,transform .45s cubic-bezier(.34,1.4,.64,1)}
+.rev.visto>*:nth-child(2){transition-delay:.06s}.rev.visto>*:nth-child(3){transition-delay:.12s}.rev.visto>*:nth-child(4){transition-delay:.18s}
+/* Hover consistente 200ms sin mover el layout */
+.btn,.pestanas button,.cambio button,.num-lista button,nav.menu a,.pie a{transition-duration:.2s}
+/* FAQ */
+.faq{background:var(--navy);padding:100px 0;text-align:center}
+.faq h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin-bottom:14px}
+.lista-faq{max-width:820px;margin:0 auto;text-align:left;border-top:1px solid var(--linea)}
+.lista-faq details{border-bottom:1px solid var(--linea)}
+.lista-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:500 18px "Work Sans",sans-serif;color:var(--tinta);min-height:48px}
+.lista-faq summary::-webkit-details-marker{display:none}
+.lista-faq summary::after{content:"";width:12px;height:12px;flex:0 0 auto;border-right:1.5px solid var(--oro);border-bottom:1.5px solid var(--oro);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease-out}
+.lista-faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.lista-faq summary:hover{color:var(--oro2)}
+.lista-faq p{color:var(--gris);padding:0 4px 24px;max-width:66ch}
+/* CTA fija en celular */
+.cta-fija{display:none}
+@media (max-width:900px){
+  .fila-confianza{grid-template-columns:1fr 1fr}
+  .sello:nth-child(3){border-left:0}
+  .sello:nth-child(n+3){border-top:1px solid var(--linea)}
+  .cta-fija{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,26,51,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .3s ease-out}
+  .cta-fija.ver{transform:none}
+  .cta-fija .btn{flex:1;height:48px}
+  footer{padding-bottom:100px}
+}
+@media (max-width:560px){.fila-confianza{grid-template-columns:1fr}.sello+.sello{border-left:0;border-top:1px solid var(--linea)}}
+@media (prefers-reduced-motion:reduce){.cta-fija{transition:none}}
 </style>
-
-<script>
-  (function(){
-    try{
-      var stored = localStorage.getItem('knova-theme');
-      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    }catch(e){}
-  })();
-</script>
-
-<div class="bg-texture" aria-hidden="true"></div>
-<div id="entryGate" class="gate" role="presentation">
-  <a href="#" class="gate-skip" id="gateSkip">Saltar al catálogo →</a>
-  <div class="gate-content">
-    <div class="gate-lockup">
-      <svg class="logo-mark" viewBox="0 0 100 148" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8 L20 140"/><path d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg>
-      <span class="brand-word">KNOVA</span>
-    </div>
-
-    <div class="gate-flow" id="gateFlow">
-      <div class="gate-step active" data-step="0">
-        <button class="think-orb" id="thinkOrb" aria-label="Comenzar">
-          <canvas id="thinkOrbCanvas" aria-hidden="true"></canvas>
-        </button>
-        <p class="gate-hint">Toca para empezar</p>
-      </div>
-
-      <div class="gate-step" data-step="1">
-        <h1 class="gate-headline" style="font-size:clamp(1.9rem,4.6vw,2.6rem);">¿Estás listo para hacer crecer tu negocio?</h1>
-        <button class="gate-btn gate-btn-primary" id="step1Next">Sí, quiero crecer</button>
-      </div>
-
-      <div class="gate-step" data-step="2">
-        <h1 class="gate-headline" style="font-size:clamp(1.9rem,4.6vw,2.6rem);">¿Cuánto quieres ganar mensualmente?</h1>
-        <p class="gate-sub">Elige tu nivel y te llevamos directo al plan ideal para ti.</p>
-        <div class="income-grid income-grid-3">
-          <button class="income-chip" data-plan-target="local">
-            <span class="income-bars" aria-hidden="true"><i class="lit"></i><i></i><i></i></span>
-            <span class="income-label">Apenas estoy empezando</span>
-          </button>
-          <button class="income-chip" data-plan-target="multi">
-            <span class="income-bars" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i></span>
-            <span class="income-label">Ya tengo clientes</span>
-          </button>
-          <button class="income-chip" data-plan-target="cloud">
-            <span class="income-bars" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i></span>
-            <span class="income-label">Quiero escalar fuerte</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="gate-step" data-step="3">
-        <h1 class="gate-headline" style="font-size:clamp(1.7rem,3.8vw,2.2rem);">Un plan para cada etapa de tu negocio</h1>
-        <div class="gate-price-base">
-          <span>Costo de creación</span>
-          <strong>Desde Q300</strong>
-          <small>Personalizado a tu marca — luego eliges tu plan mensual</small>
-        </div>
-        <div class="gate-plans">
-          <div class="gate-plan gate-plan-featured">
-            <span class="gate-plan-featured-badge">Más elegido</span>
-            <span class="gp-tier">KNOVA Cloud · Mensual</span>
-            <p class="gp-price">Desde Q150<span style="font-size:0.85rem;color:#aba592;font-weight:500;">/mes</span></p>
-            <p class="gp-desc">Web y Android con nube — accede desde cualquier dispositivo.</p>
-            <div class="gp-motion" aria-hidden="true">
-              <div class="gp-cloud">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
-                <div class="gp-cloud-dots"><span class="gp-cloud-dot"></span><span class="gp-cloud-dot"></span><span class="gp-cloud-dot"></span></div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4 4 0 1 1 .7-7.94 5.5 5.5 0 0 1 10.6 1.9A3.5 3.5 0 0 1 17 19H6.5Z"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="gate-plan">
-            <span class="gp-tier">KNOVA Multiplataforma · Mensual</span>
-            <p class="gp-price">Desde Q250<span style="font-size:0.85rem;color:#aba592;font-weight:500;">/mes</span></p>
-            <p class="gp-desc">Web, Android y Windows, sincronizados en todo momento.</p>
-            <div class="gp-motion" aria-hidden="true">
-              <div class="gp-multi">
-                <svg class="gp-multi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
-                <svg class="gp-multi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg>
-                <svg class="gp-multi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button class="gate-btn gate-btn-primary" id="step3Next">Continuar</button>
-      </div>
-
-      <div class="gate-step" data-step="4">
-        <h1 class="gate-headline" style="font-size:clamp(1.9rem,4.6vw,2.6rem);">¿Cuál es tu industria?</h1>
-        <div class="industry-pills" id="industryPills">
-          <button class="industry-pill active" data-industry="retail" aria-pressed="true">Retail y tiendas</button>
-          <button class="industry-pill" data-industry="ferreteria" aria-pressed="false">Ferreterías</button>
-          <button class="industry-pill" data-industry="moda" aria-pressed="false">Moda y boutiques</button>
-          <button class="industry-pill" data-industry="panaderia" aria-pressed="false">Panaderías</button>
-          <button class="industry-pill" data-industry="restaurante" aria-pressed="false">Restaurantes</button>
-          <button class="industry-pill" data-industry="servicios" aria-pressed="false">Servicios y citas</button>
-          <button class="industry-pill" data-industry="farmacia" aria-pressed="false">Farmacias</button>
-          <button class="industry-pill" data-industry="distribuidora" aria-pressed="false">Distribuidoras</button>
-          <button class="industry-pill" data-industry="taller" aria-pressed="false">Talleres y repuestos</button>
-          <button class="industry-pill" data-industry="otra" aria-pressed="false">Otra industria</button>
-        </div>
-        <p class="industry-help" id="industryHelp">Control de ventas, precios e inventario en tiempo real desde cualquier sucursal.</p>
-        <button class="gate-btn gate-btn-primary" id="finalCta">Ver catálogo completo</button>
-      </div>
-    </div>
+<script src="js/sitio-inicio.js"></script>
+<style>html.sin-intro #intro{display:none}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="oroGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDA4"/><stop offset=".45" stop-color="#D5AE63"/><stop offset="1" stop-color="#A7802F"/></linearGradient>
+<linearGradient id="ondaGrad" x1="0" x2="1"><stop offset="0" stop-color="#D5AE63" stop-opacity="0"/><stop offset=".5" stop-color="#F3DDA4"/><stop offset="1" stop-color="#D5AE63" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<div id="intro" aria-hidden="true">
+  <div class="i-panel i-arriba"></div><div class="i-panel i-abajo"></div>
+  <div class="i-centro">
+    <svg class="i-r" viewBox="0 0 100 148" fill="none" stroke="url(#oroGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M20 8 L20 140"/><path pathLength="1" d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg>
+    <div class="i-marca"><i>K</i><i>N</i><i>O</i><i>V</i><i>A</i></div>
+    <div class="i-linea"></div>
+    <p class="i-lema">Apps a la medida de tu negocio</p>
   </div>
+  <button type="button" class="i-saltar">Saltar</button>
 </div>
-
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="#" data-target="gate">
-<svg class="logo-mark" viewBox="0 0 100 148" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8 L20 140"/><path d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg>
-      <span class="brand-word">KNOVA</span>
+<div class="progreso" aria-hidden="true"></div>
+<a class="saltar-contenido" href="#funciones">Saltar al contenido</a>
+<header>
+  <div class="envoltura barra">
+    <a class="logo" href="#inicio" aria-label="KNOVA inicio">
+      <svg class="r" viewBox="0 0 100 148" fill="none" stroke="url(#oroGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M20 8 L20 140"/><path pathLength="1" d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg>
+      <span class="logo-txt"><i>K</i><i>N</i><i>O</i><i>V</i><i>A</i></span>
     </a>
-    <nav class="nav-links">
-      <a href="#" data-target="page-ideas">Industrias</a>
-      <a href="#" data-target="page-planes">Catálogo</a>
-      <a href="#" data-target="page-info">Cómo funciona</a>
-      <a href="#" data-target="page-contacto">Contacto</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#industrias">Industrias</a>
+      <a href="#planes">Precios</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn-primary nav-cta" href="#" data-target="page-contacto">Empezar ahora</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo nocturno" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="der">
+      <a class="entrar" href="https://app.knovagt.com/">Entrar</a>
+      <a class="btn btn-linea" href="https://wa.me/50242777774">Hablar con nosotros</a>
+      <a class="btn btn-oro" href="https://app.knovagt.com/arma/">Armar mi app</a>
     </div>
   </div>
 </header>
 
-<div class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <a href="#" data-target="page-ideas">Industrias</a>
-  <a href="#" data-target="page-planes">Planes</a>
-  <a href="#" data-target="page-info">Información</a>
-  <a href="#" data-target="page-contacto">Contacto</a>
-  <a class="btn btn-primary" href="#" data-target="page-contacto">Empezar ahora</a>
-  <button class="theme-toggle" id="themeToggleMobile" aria-label="Cambiar a modo nocturno" aria-pressed="false">
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
-  </button>
-</div>
-
-<main>
-  <section class="hero page" id="page-ideas">
-    <div class="wrap">
-      <div class="reveal hero-reveal">
-        <p class="eyebrow">Gestión de negocios · Guatemala</p>
-        <h1 style="margin-top:18px;">Tu negocio,<br>más <em>simple</em>.</h1>
-        <p class="lead">Sistemas listos para tu industria — controla inventario, compras y ventas desde Windows, la web o tu celular, sin complicaciones técnicas.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#" data-target="page-contacto">Empezar ahora</a>
-          <a class="btn btn-outline" href="#" data-target="page-planes">Ver catálogo</a>
-        </div>
-        <div class="hero-stats">
-          <div><b>Q150</b><span>Desde / mes</span></div>
-          <div><b>3</b><span>Planes disponibles</span></div>
-          <div><b>+10</b><span>Industrias</span></div>
-        </div>
+<main id="inicio">
+<section class="hero-wrap">
+  <div class="envoltura">
+    <div class="hero"><div class="luz" aria-hidden="true"></div><div class="rejilla" aria-hidden="true"></div>
+      <svg class="onda" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        <path class="trazo t1" pathLength="1" d="M-40 520 C 220 380, 420 640, 680 470 S 1080 300, 1260 400" stroke="url(#ondaGrad)" stroke-width="2" fill="none"/>
+        <path class="trazo t2" pathLength="1" d="M-40 560 C 240 420, 440 680, 700 510 S 1100 340, 1260 440" stroke="#D5AE63" stroke-width="1" fill="none" opacity=".3"/>
+        <path class="trazo t3" pathLength="1" d="M-40 600 C 260 470, 460 720, 720 560 S 1120 390, 1260 490" stroke="#D5AE63" stroke-width=".8" fill="none" opacity=".18"/>
+        <path class="brillo" pathLength="1" d="M-40 520 C 220 380, 420 640, 680 470 S 1080 300, 1260 400" stroke="#FFF3D1" stroke-width="3" fill="none"/>
+      </svg>
+      <span class="chip entra e1"><span class="punto" aria-hidden="true"></span>Nuevo: carrito en tu catálogo con pedidos por WhatsApp <a href="#funciones" data-ir="catalogo">Ver más</a></span>
+      <h1 class="entra e2"><span class="linea">La app de tu negocio,</span> <span class="linea">armada a tu medida</span></h1>
+      <p class="sub entra e3">Ventas, inventario, caja, clientes y reportes en una sola app con tu nombre y tus colores. Funciona en celular, tablet y computadora.</p>
+      <div class="acciones entra e4">
+        <a class="btn btn-oro" href="https://app.knovagt.com/arma/">Armar mi app</a>
+        <a class="btn btn-claro" href="#planes">Ver precios</a>
       </div>
-      <div class="hero-visual reveal hero-reveal r2" aria-hidden="true">
-        <svg class="hv-rings" viewBox="0 0 240 240" fill="none">
-          <circle cx="120" cy="120" r="118" stroke="var(--border)" stroke-width="1"/>
-          <circle cx="120" cy="120" r="86" stroke="var(--border)" stroke-width="1"/>
-          <line x1="120" y1="120" x2="52.8" y2="52.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
-          <line x1="120" y1="120" x2="187.2" y2="52.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
-          <line x1="120" y1="120" x2="187.2" y2="187.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
-          <line x1="120" y1="120" x2="52.8" y2="187.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
-        </svg>
-        <div class="hv-core">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <div class="hv-node hv-node-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <div class="hv-node hv-node-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4 4 0 1 1 .7-7.94 5.5 5.5 0 0 1 10.6 1.9A3.5 3.5 0 0 1 17 19H6.5Z"/></svg></div>
-        <div class="hv-node hv-node-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
-        <div class="hv-node hv-node-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <div class="escena entra e5">
+        <div class="laptop"><img src="img/web/pc-inicio.webp" alt="Pantalla de inicio de KNOVA en computadora con ventas del día"></div>
+        <div class="telefono"><img src="img/web/cel-cobrar.webp" alt="Cobro de una venta en el celular"></div>
       </div>
     </div>
-    <div class="wrap page-block">
-      <div class="usecase-grid reveal">
-        <div class="usecase"><span class="usecase-num">01</span><h3>Retail y tiendas</h3><p>Control de ventas, precios e inventario en tiempo real.</p></div>
-        <div class="usecase"><span class="usecase-num">02</span><h3>Ferreterías</h3><p>Catálogo extenso, proveedores y control de stock.</p></div>
-        <div class="usecase"><span class="usecase-num">03</span><h3>Moda y boutiques</h3><p>Variantes de talla, color y temporada.</p></div>
-        <div class="usecase"><span class="usecase-num">04</span><h3>Panaderías</h3><p>Producción, insumos y pedidos del día.</p></div>
-        <div class="usecase"><span class="usecase-num">05</span><h3>Restaurantes</h3><p>Pedidos, mesas, menú digital y control de insumos.</p></div>
-        <div class="usecase"><span class="usecase-num">06</span><h3>Servicios y citas</h3><p>Agenda, turnos y seguimiento de clientes.</p></div>
-        <div class="usecase"><span class="usecase-num">07</span><h3>Farmacias</h3><p>Lotes, vencimientos y control de inventario.</p></div>
-        <div class="usecase"><span class="usecase-num">08</span><h3>Distribuidoras</h3><p>Compras, mayoreo y control de bodega.</p></div>
-        <div class="usecase"><span class="usecase-num">09</span><h3>Talleres y repuestos</h3><p>Órdenes de trabajo, inventario y clientes.</p></div>
-        <div class="usecase"><span class="usecase-num">10</span><h3>Y tu industria</h3><p>Adaptamos la plantilla a cómo trabaja tu negocio.</p></div>
+  </div>
+</section>
+
+<section class="confianza" aria-label="Por qué KNOVA">
+  <div class="envoltura fila-confianza rev">
+    <div class="sello"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Datos respaldados en la nube</b><span>Tu información queda guardada aunque cambies de equipo</span></div></div>
+    <div class="sello"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Pagas mes a mes</b><span>Sin contratos largos; cambias de plan cuando quieras</span></div></div>
+    <div class="sello"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>Soporte por WhatsApp</b><span>Te atendemos en el +502 4277-7774</span></div></div>
+    <div class="sello"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Hecho en Guatemala</b><span>Precios en quetzales, pensado para negocios de aquí</span></div></div>
+  </div>
+</section>
+<section class="cifras">
+  <div class="envoltura">
+    <h2>KNOVA en números</h2>
+    <div class="rev fila-cifras">
+      <div class="cifra"><b data-n="30" data-pre="+">+30</b><span>módulos para elegir</span></div>
+      <div class="cifra"><b data-n="150" data-pre="Q">Q150</b><span>al mes, plan de entrada</span></div>
+      <div class="cifra"><b data-n="3" data-suf=" min">3 min</b><span>para armar tu app</span></div>
+      <div class="cifra"><b data-n="10">10</b><span>industrias con su propia base</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="funciones" id="funciones">
+  <div class="envoltura">
+    <h2>Todo lo que tu negocio necesita para operar</h2>
+    <p class="intro">Empiezas con lo básico y agregas módulos cuando los necesites. Cada pantalla se adapta a tu giro.</p>
+    <div class="pestanas" role="tablist" aria-label="Funciones"></div>
+    <div class="rev panel-func" role="tabpanel" id="panel-func"></div>
+  </div>
+</section>
+
+<section class="industrias" id="industrias">
+  <div class="envoltura">
+    <div class="cab-ind">
+      <h2>Una app distinta para cada tipo de negocio</h2>
+      <p>Al armar tu app eliges tu giro y KNOVA te sugiere los módulos que ese negocio usa todos los días.</p>
+    </div>
+    <div class="cambio" role="group" aria-label="Tipo de negocio">
+      <button type="button" aria-pressed="true" data-grupo="tienda">Tiendas y comercio</button>
+      <button type="button" aria-pressed="false" data-grupo="servicio">Servicios y comida</button>
+    </div>
+    <div class="rev acordeon" id="acordeon"></div>
+    <div class="lista-ind">
+      <span>Retail y tiendas</span><span>Ferreterías</span><span>Moda y boutiques</span><span>Panaderías</span><span>Restaurantes</span><span>Servicios y citas</span><span>Farmacias</span><span>Distribuidoras</span><span>Talleres y repuestos</span><span>Y tu industria</span>
+    </div>
+  </div>
+</section>
+
+<section class="dispositivos">
+  <div class="envoltura disp-grid">
+    <div>
+      <h2>Úsala donde estés</h2>
+      <p>La misma app y los mismos datos en el mostrador, en la bodega o desde tu casa. Si se va el internet, sigues vendiendo y se sincroniza al volver.</p>
+      <div class="equipos">
+        <div class="equipo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19"/><path d="M11 18.5h2"/></svg><b>Celular</b><span>Android y web</span></div>
+        <div class="equipo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M11 18h2"/></svg><b>Tablet</b><span>Como caja de mostrador</span></div>
+        <div class="equipo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg><b>Computadora</b><span>Web y Windows</span></div>
       </div>
     </div>
+    <div class="rev disp-foto">
+      <img class="pc" src="img/web/pc-vender.webp" alt="Pantalla de venta en computadora">
+      <img class="cel" src="img/web/cel-inicio.webp" alt="Inicio de la app en el celular">
+    </div>
+  </div>
+</section>
 
-  </section>
+<section class="pasos">
+  <div class="envoltura">
+    <h2>Empieza en tres pasos</h2>
+    <p class="intro">Sin instalar programas ni contratar técnicos.</p>
+    <div class="rev fila-pasos">
+      <div class="paso"><div class="t"><span class="n">Paso 1</span><h3>Arma tu app</h3><p>Elige tu giro, tu logo, tus colores y los módulos que quieres.</p></div><div class="f"><img class="cel" src="img/web/cel-arma.webp" alt="Pantalla para armar la app"></div></div>
+      <div class="paso"><div class="t"><span class="n">Paso 2</span><h3>Empieza a vender</h3><p>Carga tus productos o escanea el código de barras y cobra en segundos.</p></div><div class="f"><img class="cel" src="img/web/cel-vender.webp" alt="Pantalla de vender en el celular"></div></div>
+      <div class="paso"><div class="t"><span class="n">Paso 3</span><h3>Mira tus números</h3><p>Ventas, ganancias y lo que más se vende, al día y sin hojas de cálculo.</p></div><div class="f"><img class="pc" src="img/web/pc-reportes.webp" alt="Reporte de ventas en computadora"></div></div>
+    </div>
+  </div>
+</section>
 
-  <section id="page-info" class="page">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Cómo se trabaja</span>
-        <h2>De tu industria a tu sistema, en cuatro pasos</h2>
-        <p>Elige tu plan y tu plantilla — en días tienes tu sistema funcionando.</p>
+<section class="numeros">
+  <div class="envoltura">
+    <h2>Sabe cómo va tu negocio en todo momento</h2>
+    <p class="intro">Reportes listos para leer, sin configurar nada.</p>
+    <div class="rev num-panel">
+      <div class="num-lista" role="tablist" aria-label="Reportes"></div>
+      <div class="num-vista" role="tabpanel" id="num-vista"></div>
+    </div>
+  </div>
+</section>
+
+<section class="planes" id="planes">
+  <div class="envoltura">
+    <h2>Planes claros, sin sorpresas</h2>
+    <p class="intro">Pagas al mes y cambias de plan cuando quieras.</p>
+    <div class="rev fila-planes">
+      <div class="plan">
+        <h3>KNOVA Cloud</h3>
+        <div class="precio">Q150 <small>/ mes</small></div>
+        <p class="nota">Desde</p>
+        <ul><li>Web y Android</li><li>3 usuarios y 1 sucursal</li><li>5 módulos básicos + 6 a tu elección</li><li>1 módulo de regalo según tu giro</li></ul>
+        <a class="btn btn-linea" href="https://app.knovagt.com/arma/?plan=cloud">Armar mi app</a>
       </div>
-      <div class="steps reveal">
-        <div class="step">
-          <span class="num">01</span>
-          <h3>Conversamos</h3>
-          <p>Qué necesita tu negocio: inventario, ventas, reportes — y en qué plataforma.</p>
-        </div>
-        <div class="step">
-          <span class="num">02</span>
-          <h3>Propuesta</h3>
-          <p>Elegimos juntos tu plan — Cloud o Multiplataforma — y la plantilla de tu industria.</p>
-        </div>
-        <div class="step">
-          <span class="num">03</span>
-          <h3>Construcción</h3>
-          <p>Avances que puedes ir revisando antes de la entrega final.</p>
-        </div>
-        <div class="step">
-          <span class="num">04</span>
-          <h3>Entrega y ajustes</h3>
-          <p>Sistema listo para usar, con espacio para pulir detalles.</p>
-        </div>
+      <div class="plan destacado">
+        <h3>Multiplataforma</h3>
+        <div class="precio">Q250 <small>/ mes</small></div>
+        <p class="nota">Desde</p>
+        <ul><li>Web, Android y Windows</li><li>8 usuarios y 2 sucursales</li><li>11 módulos incluidos</li><li>1 módulo de regalo según tu giro</li></ul>
+        <a class="btn btn-oro" href="https://app.knovagt.com/arma/?plan=multi">Armar mi app</a>
       </div>
     </div>
-    <div class="wrap page-block">
-      <div class="section-head reveal">
-        <span class="eyebrow">Por qué Knova</span>
-        <h2>Ni una plantilla genérica, ni una cotización de tres semanas</h2>
-      </div>
-      <div class="why-grid reveal">
-        <div class="why">
-          <span class="mark">Rápido</span>
-          <h3>Entrega en días, no en meses</h3>
-          <p>El proceso está armado para no depender de una agenda de reuniones — de tu industria a tu sistema, sin vueltas.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Accesible</span>
-          <h3>Precio pensado para empezar</h3>
-          <p>Planes desde Q150/mes — pensado para negocios de cualquier tamaño.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Sin fricción</span>
-          <h3>No necesitas saber nada técnico</h3>
-          <p>No necesitas instalar servidores ni contratar soporte técnico — nosotros lo configuramos por ti.</p>
-        </div>
+    <p class="creacion">Creación de la app desde Q300, un solo pago.</p>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="envoltura">
+    <h2>Preguntas frecuentes</h2>
+    <p class="intro">Lo que más nos preguntan antes de empezar.</p>
+    <div class="lista-faq rev">
+      <details><summary>¿Tengo que instalar algo?</summary><p>No. Tu app abre desde el navegador y también se instala en Android. Con el plan Multiplataforma la usas además en Windows.</p></details>
+      <details><summary>¿Cuánto cuesta crear la app?</summary><p>La creación es desde Q300, un solo pago. Después pagas la mensualidad de tu plan: desde Q150 en KNOVA Cloud o desde Q250 en Multiplataforma.</p></details>
+      <details><summary>¿Puedo agregar módulos después?</summary><p>Sí. Desde la app entras a la tienda de módulos y pides el que necesites. Si tu plan tiene espacios libres, el módulo entra sin costo extra.</p></details>
+      <details><summary>¿Mis empleados pueden ver todo?</summary><p>No. Cada persona tiene su usuario y un rol: dueño, encargado o empleado. Tú decides qué pantallas puede usar cada quien.</p></details>
+      <details><summary>¿Cómo aprendo a usarla?</summary><p>La app trae un tutorial por secciones que puedes ver desde Ajustes, y si te trabas nos escribes por WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+<section class="video" id="video">
+  <div class="envoltura">
+    <h2>Mira KNOVA funcionando</h2>
+    <p class="intro">Un recorrido corto por las pantallas principales.</p>
+    <div class="rev marco-video"><video src="video/knova-funciones-v2.mp4" controls preload="metadata" playsinline muted poster="img/web/pc-inicio.webp"></video></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="envoltura">
+    <div class="rev caja">
+      <svg class="onda" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path class="trazo t1" pathLength="1" d="M-40 380 C 260 260, 480 470, 720 330 S 1080 200, 1260 280" stroke="url(#ondaGrad)" stroke-width="2" fill="none"/><path class="brillo" pathLength="1" d="M-40 380 C 260 260, 480 470, 720 330 S 1080 200, 1260 280" stroke="#FFF3D1" stroke-width="3" fill="none"/></svg>
+      <h2>Tu negocio merece su propia app</h2>
+      <p>Ármala hoy y empieza a vender. Si tienes dudas, escríbenos por WhatsApp y te ayudamos.</p>
+      <div class="acciones">
+        <a class="btn btn-oro" href="https://app.knovagt.com/arma/">Armar mi app</a>
+        <a class="btn btn-claro" href="https://wa.me/50242777774">Escribir por WhatsApp</a>
       </div>
     </div>
-    <div class="wrap page-block">
-      <div class="section-head reveal">
-        <span class="eyebrow">Funciones</span>
-        <h2>Funciones que puedes sumar a tu app</h2>
-        <p>Cada una se cotiza según tu uso real — no vienen todas por defecto, tú eliges cuáles necesitas.</p>
-      </div>
-      <div class="why-grid reveal">
-        <div class="why">
-          <span class="mark">Nube</span>
-          <h3>Tus datos en cualquier dispositivo</h3>
-          <p>Seguros y disponibles desde el celular, la tablet o la computadora.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Sin internet</span>
-          <h3>Funciona offline</h3>
-          <p>Sigue trabajando sin conexión y sincroniza cuando la vuelva a tener.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Alertas</span>
-          <h3>Recordatorios y notificaciones</h3>
-          <p>Para que nada se te pase — tareas, pagos, mantenimientos, lo que definas.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Reportes</span>
-          <h3>Reportes automáticos</h3>
-          <p>Información clara para tomar mejores decisiones, sin llenados manuales.</p>
-        </div>
-        <div class="why">
-          <span class="mark">Widgets</span>
-          <h3>Widgets de inicio</h3>
-          <p>Lo importante, siempre a la vista, sin necesidad de abrir la app.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="page-planes" class="page">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Planes y funcionalidades</span>
-        <h2>Elige el plan que se ajusta a tu negocio</h2>
-        <p>KNOVA te ofrece aplicaciones personalizadas para cada industria — gestiona tu inventario, controla tus compras y accede a reportes en tiempo real, con la flexibilidad que tu negocio necesita.</p>
-      </div>
-
-      <div class="price-base reveal" id="precioBase">
-        <span class="price-base-tag">Costo de creación</span>
-        <p class="price-base-amount">Desde <span>Q300</span></p>
-        <p class="price-base-note">Todo tu sistema, diseñado y personalizado 100% a la marca de tu negocio.</p>
-        <p class="price-base-connector">+ elige tu plan mensual</p>
-      </div>
-
-      <div class="plan-detail plan-detail-reverse reveal" data-video="cloud">
-        <div class="plan-detail-info">
-          <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a4 4 0 1 1 .7-7.94 5.5 5.5 0 0 1 10.6 1.9A3.5 3.5 0 0 1 17 19H6.5Z"/></svg></div>
-          <div class="plan-tier-row">
-            <span class="plan-tier">KNOVA Cloud</span>
-            <span class="pv-tag">Mensual</span>
-            <span class="plan-detail-tag">Más elegido</span>
-          </div>
-          <p class="plan-price"><span class="price-from">Plan mensual</span>+Q150<span class="price-period">/mes</span></p>
-          <p class="plan-desc">Web y Android, con nube. Hasta 3 usuarios y 1 sucursal.</p>
-          <ul>
-            <li>Los 5 básicos: inventario, clientes, ventas y pedidos, reportes y usuarios</li>
-            <li>6 módulos más que tú escoges, como armar tu sándwich</li>
-            <li>Te sugerimos los que más usa tu tipo de negocio; cambias los que quieras</li>
-            <li>Un módulo de regalo según tu tipo de negocio</li>
-            <li>Soporte y mantenimiento</li>
-          </ul>
-          <p class="plan-note">Ideal para negocios que necesitan gestionar su información desde cualquier lugar.</p>
-          <div class="plan-detail-acciones">
-            <a class="btn btn-primary plan-detail-cta" href="https://app.knovagt.com/arma/?plan=cloud" target="_blank" rel="noopener">Armar mi app</a>
-            <button type="button" class="btn btn-outline plan-detail-cta plan-clickable" data-video="cloud" data-video-label="KNOVA Cloud">▶ Ver cómo funciona</button>
-          </div>
-        </div>
-        <div class="plan-reel" data-group="cloud" tabindex="0" role="button" aria-label="Ver capturas reales de un sistema KNOVA Cloud en uso">
-          <img src="portfolio/cloud-1.jpg" alt="Dashboard del negocio" loading="lazy">
-          <img src="portfolio/cloud-2.jpg" alt="Código QR del catálogo" loading="lazy">
-          <img src="portfolio/cloud-3.jpg" alt="Catálogo público para clientes" loading="lazy">
-          <img src="portfolio/cloud-4.jpg" alt="Inventario desde el celular" loading="lazy">
-          <span class="plan-reel-badge"><i class="reel-dot"></i>En uso real</span>
-        </div>
-      </div>
-
-      <div class="plan-detail reveal" data-video="multi">
-        <div class="plan-detail-info">
-          <div class="icon-badge"><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
-          <div class="plan-tier-row">
-            <span class="plan-tier">KNOVA Multiplataforma</span>
-            <span class="pv-tag">Mensual</span>
-          </div>
-          <p class="plan-price"><span class="price-from">Plan mensual</span>+Q250<span class="price-period">/mes</span></p>
-          <p class="plan-desc">Web, Android y Windows. Hasta 8 usuarios y 2 sucursales.</p>
-          <ul>
-            <li>Los 5 básicos y 11 módulos que tú escoges</li>
-            <li>Incluye la app para Windows</li>
-            <li>Ideal si necesitas más módulos, usuarios o una segunda sucursal</li>
-            <li>Un módulo de regalo según tu tipo de negocio</li>
-            <li>Soporte prioritario</li>
-          </ul>
-          <p class="plan-note">Ideal para negocios que necesitan movilidad y mayor control en sus operaciones.</p>
-          <div class="plan-detail-acciones">
-            <a class="btn btn-primary plan-detail-cta" href="https://app.knovagt.com/arma/?plan=multi" target="_blank" rel="noopener">Armar mi app</a>
-            <button type="button" class="btn btn-outline plan-detail-cta plan-clickable" data-video="multi" data-video-label="KNOVA Multiplataforma">▶ Ver cómo funciona</button>
-          </div>
-        </div>
-        <div class="plan-reel" data-group="multi" tabindex="0" role="button" aria-label="Ver capturas reales de un sistema KNOVA Multiplataforma en uso">
-          <img src="portfolio/multi-1.jpg" alt="Seguimiento de tratamientos" loading="lazy">
-          <img src="portfolio/multi-2.jpg" alt="Inicio de la app móvil" loading="lazy">
-          <img src="portfolio/multi-3.jpg" alt="Detalle de tratamiento" loading="lazy">
-          <img src="portfolio/multi-4.jpg" alt="Registro de fase con fotos" loading="lazy">
-          <span class="plan-reel-badge"><i class="reel-dot"></i>En uso real</span>
-        </div>
-      </div>
-
-      <div class="plan-notas reveal">
-        <p class="catalog-note">Seguridad de tus datos · Soporte técnico · Actualizaciones constantes · Personalización real.</p>
-        <p class="catalog-note">Aceptamos <b>pago con tarjeta y cuotas</b>, según las necesidades de tu proyecto — pagos seguros y flexibles.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="page-contacto" class="page" style="padding-bottom:130px;">
-    <div class="wrap">
-      <div class="contact-panel reveal">
-        <div class="contact-copy">
-          <span class="eyebrow">Contacto</span>
-          <h2 style="margin-top:14px;">Cuéntanos de tu negocio</h2>
-          <p>Cuéntanos tu industria y qué necesitas gestionar — te ayudamos a elegir el plan ideal para tu negocio.</p>
-          <p style="margin-top:22px;">
-            <a class="btn btn-outline" href="https://wa.me/50242777774" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-          </p>
-          <p class="mini-note">También puedes usar el formulario — se abre tu correo con el mensaje ya armado. Pronto tendremos correo corporativo de Knova.</p>
-        </div>
-        <form id="ideaForm">
-          <div class="field">
-            <label for="f-name">Tu nombre</label>
-            <input id="f-name" name="name" type="text" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="f-contact">Correo o WhatsApp para responderte</label>
-            <input id="f-contact" name="contact" type="text" required placeholder="ej. maria@correo.com o 5555-5555">
-          </div>
-          <div class="field">
-            <label for="f-idea">Tu negocio y lo que necesitas</label>
-            <textarea id="f-idea" name="idea" required placeholder="Tengo una ferretería y quiero controlar mi inventario..."></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
-            <span class="form-status" id="formStatus"></span>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
+<div class="cta-fija" aria-label="Acción rápida"><a class="btn btn-oro" href="https://app.knovagt.com/arma/">Armar mi app</a><a class="btn btn-linea" href="https://wa.me/50242777774">WhatsApp</a></div>
 <footer>
-  <div class="wrap footer-row">
-    <div class="footer-brand">
-<svg class="logo-mark" viewBox="0 0 100 148" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8 L20 140"/><path d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg>
-      <span>KNOVA © <span id="year"></span></span>
-    </div>
-    <div class="footer-social">
-      <span>Instagram — próximamente</span>
-      <a href="https://wa.me/50242777774" target="_blank" rel="noopener">WhatsApp +502 4277-7774</a>
+  <div class="envoltura pie">
+    <a class="logo" href="#inicio"><svg class="r" viewBox="0 0 100 148" fill="none" stroke="url(#oroGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M20 8 L20 140"/><path pathLength="1" d="M20 8 L54 8 C74 8 85 21 85 41 C85 61 71 73 51 73 L35 73 L83 140"/></svg><span class="logo-txt" style="font-size:18px"><i>K</i><i>N</i><i>O</i><i>V</i><i>A</i></span></a>
+    <span>Guatemala · WhatsApp +502 4277-7774</span>
+    <div class="links">
       <a href="privacidad.html">Privacidad</a>
       <a href="eliminar-datos.html">Eliminar mis datos</a>
+      <a href="https://app.knovagt.com/">Entrar</a>
       <a href="https://bandeja.knovagt.com" target="_blank" rel="noopener">Acceso equipo</a>
     </div>
   </div>
 </footer>
 
-<div id="videoModal" class="video-modal" aria-hidden="true">
-  <div class="video-modal-backdrop" data-close-modal></div>
-  <div class="video-modal-content" role="dialog" aria-modal="true" aria-labelledby="videoModalLabel">
-    <button class="video-modal-close" type="button" data-close-modal aria-label="Cerrar video">✕</button>
-    <p class="video-modal-label" id="videoModalLabel"><small class="video-modal-kicker">Así funciona tu app</small><span id="videoModalPlan">KNOVA Cloud</span></p>
-    <div class="video-modal-frame">
-      <video id="videoModalPlayer" playsinline controls muted loop></video>
-      <div id="videoModalPlaceholder" class="video-modal-placeholder">
-        <span class="video-modal-placeholder-icon">▶</span>
-        <p>El video se está actualizando. Mientras tanto, puedes crear tu app o escribirnos.</p>
-      </div>
-    </div>
-    <div class="video-modal-actions">
-      <a class="btn video-cta-crear" id="videoModalCrear" href="https://app.knovagt.com/arma/" target="_blank" rel="noopener">Crear mi app</a>
-      <a class="btn video-cta-consulta" id="videoModalConsulta" href="https://wa.me/50242777774" target="_blank" rel="noopener">Hacer una consulta</a>
-    </div>
-    <p class="video-modal-note">La armas en unos 3 minutos y pagas cuando la quieras activar.</p>
-  </div>
-</div>
-
-<div id="imageLightbox" class="image-lightbox" aria-hidden="true">
-  <div class="image-lightbox-backdrop" data-close-lightbox></div>
-  <div class="image-lightbox-content" role="dialog" aria-modal="true" aria-label="Captura ampliada">
-    <button class="image-lightbox-close" type="button" data-close-lightbox aria-label="Cerrar">✕</button>
-    <button class="image-lightbox-nav image-lightbox-prev" type="button" aria-label="Captura anterior">‹</button>
-    <img id="lightboxImg" src="" alt="">
-    <button class="image-lightbox-nav image-lightbox-next" type="button" aria-label="Captura siguiente">›</button>
-    <p class="image-lightbox-caption" id="lightboxCaption"></p>
-  </div>
-</div>
-
-<script>
-// ThinkingOrbEngine — vanilla-JS port of thinking-orbs (MIT © Jakub Antalik,
-// https://github.com/Jakubantalik/thinking-orbs). Plain 2D canvas, no WebGL,
-// no ctx.filter — identical pixels in every browser. Ink recolored from the
-// library's grayscale to Knova's brand gold (same depth-shading math, a
-// gold gradient standing in for the gray channel).
-var ThinkingOrbEngine = (function(){
-  'use strict';
-
-  // ---- core math -----------------------------------------------------
-  function lerp(a,b,f){ return a+(b-a)*f; }
-  function frac(x){ return x-Math.floor(x); }
-  function hashD(a,b){ var h=Math.sin(a*12.9898+b*78.233)*43758.5453; return h-Math.floor(h); }
-  function vnoise(x,y){
-    var xi=Math.floor(x), yi=Math.floor(y);
-    var fx=x-xi, fy=y-yi;
-    fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
-    var a=hashD(xi,yi), b=hashD(xi+1,yi), c=hashD(xi,yi+1), d=hashD(xi+1,yi+1);
-    return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy;
-  }
-  function fibDir(i,n){
-    var golden=Math.PI*(3-Math.sqrt(5));
-    var y=1-(2*(i+0.5))/n;
-    var rad=Math.sqrt(Math.max(0,1-y*y));
-    var a=i*golden;
-    return [rad*Math.cos(a), y, rad*Math.sin(a)];
-  }
-  function angleDelta(a,b){ return Math.atan2(Math.sin(a-b), Math.cos(a-b)); }
-  function makeProj(yaw,tilt,cx,cy,scale){
-    var st=Math.sin(tilt), ct=Math.cos(tilt), sy=Math.sin(yaw), cyw=Math.cos(yaw);
-    return function(x,y,z){
-      var x1=x*cyw+z*sy;
-      var z1=-x*sy+z*cyw;
-      var y1=y*ct-z1*st;
-      var z2=y*st+z1*ct;
-      return [cx+x1*scale, cy-y1*scale, z2];
-    };
-  }
-  function radiusScale(size,pow){ return Math.pow(size/300, pow); }
-
-  // ---- brand ink: gold gradient instead of grayscale -----------------
-  // br in [0,1], 1 = brightest/nearest.
-  var INK_DIM = [68,54,30];
-  var INK_BRIGHT = [224,186,114];
-  function inkRGB(br){
-    br = br<0?0:(br>1?1:br);
-    return [
-      Math.round(lerp(INK_DIM[0], INK_BRIGHT[0], br)),
-      Math.round(lerp(INK_DIM[1], INK_BRIGHT[1], br)),
-      Math.round(lerp(INK_DIM[2], INK_BRIGHT[2], br))
-    ];
-  }
-
-  function paint(ctx, dots, dark){
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i];
-      var alpha = d.a==null?1:d.a;
-      var w = Math.min(1, Math.max(0, d.white));
-      var br = dark ? 1-w : w;
-      var rgb = inkRGB(br);
-      ctx.fillStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+alpha+')';
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
-      ctx.fill();
-    }
-  }
-  function paintLines(ctx, lines, dark){
-    for(var i=0;i<lines.length;i++){
-      var l=lines[i];
-      var alpha = l.a==null?1:l.a;
-      var w = Math.min(1, Math.max(0, l.white));
-      var br = dark ? 1-w : w;
-      var rgb = inkRGB(br);
-      ctx.strokeStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+alpha+')';
-      ctx.lineWidth = l.w;
-      ctx.beginPath();
-      ctx.moveTo(l.x1,l.y1);
-      ctx.lineTo(l.x2,l.y2);
-      ctx.stroke();
-    }
-  }
-  function finalizeFrame(dots, lines, rMin){
-    rMin = rMin==null?0.3:rMin;
-    var visible=[];
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i];
-      if((d.a==null?1:d.a) < 0.02) continue;
-      d.r = Math.max(rMin, d.r);
-      visible.push(d);
-    }
-    visible.sort(function(a,b){ return a.z-b.z; });
-    var vlines=[];
-    for(var j=0;j<lines.length;j++){ if((lines[j].a==null?1:lines[j].a) >= 0.02) vlines.push(lines[j]); }
-    return { dots: visible, lines: vlines };
-  }
-  function paintFrame(ctx, frame, dark){
-    if(frame.lines.length) paintLines(ctx, frame.lines, dark);
-    paint(ctx, frame.dots, dark);
-  }
-
-  // ---- mode geometry (pure functions of size, t, opts) ----------------
-
-  // globe — "searching": a scan meridian sweeps a dotted sphere
-  function frameGlobe(size, t, o){
-    var spin=0.5, cx=size/2, cy=size/2, radius=(size/2)*0.82;
-    var tilt=0.4+0.06*Math.sin(t*0.35);
-    var pt=makeProj(t*spin, tilt, cx, cy, radius);
-    var scan = t*(spin+(1.7-spin)*(o.scanMul||1));
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var dimBase = o.dimBase==null?1:o.dimBase;
-    var dots=[];
-    var latRings=o.latRings||17, lonDensity=o.lonDensity||44;
-    for(var li=0; li<=latRings; li++){
-      var lat=-Math.PI/2+(li/latRings)*Math.PI;
-      var cosLat=Math.cos(lat), sinLat=Math.sin(lat);
-      var lonCount=Math.max(1, Math.round(Math.abs(cosLat)*lonDensity));
-      for(var lj=0; lj<lonCount; lj++){
-        var lon=(lj/lonCount)*2*Math.PI;
-        var p=pt(cosLat*Math.cos(lon), sinLat, cosLat*Math.sin(lon));
-        var depth=(p[2]+1)/2;
-        var dd=angleDelta(lon+t*spin, scan);
-        var boost=Math.exp(-(dd*dd)/0.18)*Math.max(0,p[2]);
-        dots.push({ x:p[0], y:p[1], z:p[2],
-          r: ((o.rBase||0.6)+(o.rDepth||1.7)*depth+(o.rBoost==null?1:o.rBoost)*boost)*rs,
-          white: (o.inkFar==null?0.62:o.inkFar)-(o.inkSpan==null?0.54:o.inkSpan)*depth,
-          a: dimBase+(1-dimBase)*Math.min(1,boost)
-        });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // rubik — "solving": bands scramble in quarter turns, then click back
-  function solveCycle(time, count, slotDur, rest){
-    var cyc=2*count*slotDur+rest;
-    var tc=time % cyc;
-    var amount=new Array(count).fill(0);
-    var active=-1;
-    if(tc < 2*count*slotDur){
-      var slot=Math.floor(tc/slotDur);
-      var p=(tc-slot*slotDur)/slotDur;
-      var cl=Math.min(1, p/0.7);
-      var ep=1-Math.pow(1-cl,3);
-      if(slot<count){
-        for(var i=0;i<slot;i++) amount[i]=1;
-        amount[slot]=ep;
-        active=slot;
-      } else {
-        var u=2*count-1-slot;
-        for(var j=0;j<u;j++) amount[j]=1;
-        amount[u]=1-ep;
-        active=u;
-      }
-    }
-    return { amount: amount, active: active };
-  }
-  function applyMoves(pt3, moves, sc){
-    var x=pt3[0], y=pt3[1], z=pt3[2];
-    var inActive=false;
-    for(var i=0;i<moves.length;i++){
-      if(sc.amount[i]<=0) continue;
-      var mv=moves[i];
-      var coord = mv.axis===0?x:(mv.axis===1?y:z);
-      if(coord<mv.lo || coord>=mv.hi) continue;
-      if(i===sc.active) inActive=true;
-      var a=mv.ang*sc.amount[i];
-      var ca=Math.cos(a), sa=Math.sin(a);
-      if(mv.axis===0){ var y2=y*ca-z*sa; z=y*sa+z*ca; y=y2; }
-      else if(mv.axis===1){ var x2=x*ca+z*sa; z=-x*sa+z*ca; x=x2; }
-      else { var x3=x*ca-y*sa; y=x*sa+y*ca; x=x3; }
-    }
-    return [x,y,z,inActive];
-  }
-  function makeMoves(count){
-    var moves=[];
-    for(var i=0;i<count;i++){
-      var axis=Math.min(2, Math.floor(hashD(i,2.3)*3));
-      var lo=-1.0+0.5*Math.min(3, Math.floor(hashD(i,5.9)*4));
-      var dir=hashD(i,7.7)<0.5?1:-1;
-      moves.push({ axis:axis, lo:lo, hi:lo+0.5, ang:(dir*Math.PI)/2 });
-    }
-    return moves;
-  }
-  function frameRubik(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.82;
-    var pt=makeProj(t*0.55, 0.35+0.1*Math.sin(t*0.9), cx, cy, R);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var moveCount=o.moveCount||14;
-    var moves=makeMoves(moveCount);
-    var sc=solveCycle(t, moveCount, 0.42, 1.2);
-    var dots=[];
-    var latRings=o.latRings||15, lonDensity=o.lonDensity||40;
-    for(var li=0; li<=latRings; li++){
-      var lat=-Math.PI/2+(li/latRings)*Math.PI;
-      var cosLat=Math.cos(lat), sinLat=Math.sin(lat);
-      var lonCount=Math.max(1, Math.round(Math.abs(cosLat)*lonDensity));
-      for(var lj=0; lj<lonCount; lj++){
-        var lon=(lj/lonCount)*2*Math.PI;
-        var r3=applyMoves([cosLat*Math.cos(lon), sinLat, cosLat*Math.sin(lon)], moves, sc);
-        var p=pt(r3[0], r3[1], r3[2]);
-        var inActive=r3[3];
-        var depth=(p[2]+1)/2;
-        dots.push({ x:p[0], y:p[1], z:p[2],
-          r: ((o.rBase||0.6)+(o.rDepth||1.7)*depth+(inActive?(o.rActive||0.3):0))*rs,
-          white: (o.inkFar==null?0.62:o.inkFar)-(o.inkSpan==null?0.54:o.inkSpan)*depth-(inActive?0.14:0)
-        });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // wave — "listening": a waveform rolls through latitude rings
-  function frameWave(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.874;
-    var pt=makeProj(t*0.18, 0.38, cx, cy, 1);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var dots=[];
-    var rings=o.rings||15, lonDensity=o.lonDensity||40;
-    for(var ri=0; ri<=rings; ri++){
-      var lat=-Math.PI/2+(ri/rings)*Math.PI;
-      var cosLat=Math.cos(lat), sinLat=Math.sin(lat);
-      var w=0.62*Math.sin(t*2.1-ri*0.52)+0.38*Math.sin(t*1.27+ri*0.83);
-      var rr=R*(0.88+0.105*w);
-      var lonCount=Math.max(1, Math.round(Math.abs(cosLat)*lonDensity));
-      for(var lj=0; lj<lonCount; lj++){
-        var lon=(lj/lonCount)*2*Math.PI;
-        var p=pt(cosLat*Math.cos(lon)*rr, sinLat*rr, cosLat*Math.sin(lon)*rr);
-        var depth=(p[2]/R+1)/2;
-        var crest=Math.max(0,w);
-        dots.push({ x:p[0], y:p[1], z:p[2],
-          r: ((o.rBase||0.6)+(o.rDepth||1.7)*depth)*(1+0.4*crest)*rs,
-          white: 0.66-0.56*depth-0.1*crest
-        });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // orbits — "working": particles on tilted orbits
-  function frameOrbits(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.82;
-    var pt=makeProj(t*0.12, 0.3, cx, cy, 1);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var dots=[];
-    var orbitN=o.orbitN||12, ghostN=o.ghostN||40, particles=o.particles||3;
-    for(var orb=0; orb<orbitN; orb++){
-      var h1=hashD(orb,1.7), h2=hashD(orb,5.2), h3=hashD(orb,8.9);
-      var ro=R*(0.45+0.52*h1);
-      var th=h1*2*Math.PI;
-      var phi=Math.acos(2*h2-1);
-      var nx=Math.sin(phi)*Math.cos(th), ny=Math.cos(phi), nz=Math.sin(phi)*Math.sin(th);
-      var ux=-ny, uy=nx, uz=0;
-      var ul=Math.max(1e-6, Math.sqrt(ux*ux+uy*uy));
-      ux/=ul; uy/=ul;
-      var vx=ny*uz-nz*uy, vy=nz*ux-nx*uz, vz=nx*uy-ny*ux;
-      var speed=(0.25+0.55*h3)*(h3>0.5?1:-1);
-
-      for(var k=0;k<ghostN;k++){
-        var a=(k/ghostN)*2*Math.PI;
-        var p=pt((ux*Math.cos(a)+vx*Math.sin(a))*ro, (uy*Math.cos(a)+vy*Math.sin(a))*ro, (uz*Math.cos(a)+vz*Math.sin(a))*ro);
-        var depth=(p[2]/ro+1)/2;
-        dots.push({ x:p[0], y:p[1], z:p[2],
-          r: (o.ghostR||0.9)*rs, white:0.72, a: (o.ghostA==null?0.5:o.ghostA)*(0.4+0.6*depth) });
-      }
-      for(var m=0;m<particles;m++){
-        var ap=t*speed+(m/particles)*2*Math.PI+h2*6;
-        var p2=pt((ux*Math.cos(ap)+vx*Math.sin(ap))*ro, (uy*Math.cos(ap)+vy*Math.sin(ap))*ro, (uz*Math.cos(ap)+vz*Math.sin(ap))*ro);
-        var depth2=(p2[2]/ro+1)/2;
-        dots.push({ x:p2[0], y:p2[1], z:p2[2],
-          r: ((o.partR||1.2)+(o.partRDepth||1.6)*depth2)*rs,
-          white: 0.3-0.22*depth2 });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // web — "connecting": a constellation wires itself
-  function frameWeb(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.8*(o.spread||1);
-    var pt=makeProj(t*0.12, 0.32, cx, cy, R);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var nodeN=o.nodeN||30, thr=o.thr||0.72, nodeR=o.nodeR||1.4, nodeRDepth=o.nodeRDepth||1.8;
-    var nodes=[];
-    for(var i=0;i<nodeN;i++){
-      var d=fibDir(i,nodeN);
-      var x=d[0]+0.3*(vnoise(i*0.31+9, t*0.24)-0.5)*2;
-      var y=d[1]+0.3*(vnoise(i*0.53+27, t*0.21)-0.5)*2;
-      var z=d[2]+0.3*(vnoise(i*0.77+55, t*0.27)-0.5)*2;
-      var l=Math.sqrt(x*x+y*y+z*z);
-      nodes.push([x/l, y/l, z/l]);
-    }
-    var lines=[], dots=[];
-    for(var a=0;a<nodeN;a++){
-      for(var b=a+1;b<nodeN;b++){
-        var dx=nodes[a][0]-nodes[b][0], dy=nodes[a][1]-nodes[b][1], dz=nodes[a][2]-nodes[b][2];
-        var dist=Math.sqrt(dx*dx+dy*dy+dz*dz);
-        if(dist>=thr) continue;
-        var p1=pt(nodes[a][0],nodes[a][1],nodes[a][2]);
-        var p2=pt(nodes[b][0],nodes[b][1],nodes[b][2]);
-        var depth=((p1[2]+p2[2])/2+1)/2;
-        lines.push({ x1:p1[0], y1:p1[1], x2:p2[0], y2:p2[1], white:0.42,
-          a:(1-dist/thr)*(0.3+0.55*depth), w: Math.max(0.6, (o.lineW||0.8)*rs) });
-      }
-    }
-    for(var n=0;n<nodeN;n++){
-      var pn=pt(nodes[n][0], nodes[n][1], nodes[n][2]);
-      var depthn=(pn[2]+1)/2;
-      var pulse=1+0.25*Math.sin(t*1.4+n*2.7);
-      dots.push({ x:pn[0], y:pn[1], z:pn[2],
-        r: (nodeR+nodeRDepth*depthn)*pulse*rs, white: 0.55-0.45*depthn });
-    }
-    var signals=o.signals||5;
-    for(var s=0;s<signals;s++){
-      var seg=Math.floor(t*0.55+s*7.31);
-      var ia=Math.floor(hashD(seg, s*3.1+1.7)*nodeN);
-      var ib=Math.floor(hashD(seg, s*5.7+4.2)*nodeN);
-      if(ia===ib) continue;
-      var f=frac(t*0.55+s*7.31);
-      var x=lerp(nodes[ia][0], nodes[ib][0], f);
-      var y=lerp(nodes[ia][1], nodes[ib][1], f);
-      var z=lerp(nodes[ia][2], nodes[ib][2], f);
-      var l=Math.max(1e-6, Math.sqrt(x*x+y*y+z*z));
-      var ps=pt(x/l, y/l, z/l);
-      var depths=(ps[2]+1)/2;
-      dots.push({ x:ps[0], y:ps[1], z:ps[2],
-        r: (nodeR*1.5+nodeRDepth*depths)*rs, white:0.05, a: 0.5+0.5*depths });
-    }
-    return finalizeFrame(dots, lines, o.rMin);
-  }
-
-  // braid — "weaving": three strands plait around the sphere
-  function frameBraid(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.76;
-    var pt=makeProj(t*0.4, 0.3, cx, cy, 1);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var dots=[];
-    var ghostN=o.ghostN||150;
-    for(var i=0;i<ghostN;i++){
-      var d=fibDir(i,ghostN);
-      var p=pt(d[0]*R, d[1]*R, d[2]*R);
-      var depth=(p[2]/R+1)/2;
-      dots.push({ x:p[0], y:p[1], z:p[2], r:0.8*rs, white:0.78, a: 0.1+0.22*depth });
-    }
-    var strandN=o.strandN||52, turns=o.turns||3;
-    for(var s=0;s<3;s++){
-      var phase=(s/3)*2*Math.PI;
-      for(var k=0;k<strandN;k++){
-        var u=(frac(k/strandN+t*0.045)*2-1)*0.96;
-        var surf=Math.sqrt(Math.max(0, 1-u*u));
-        var endFade=Math.min(1, (1-Math.abs(u))/0.1);
-        var a=u*Math.PI*turns+phase;
-        var weave=1+0.075*Math.sin(u*Math.PI*turns*2+phase*2+t*0.8);
-        var rr=surf*R*weave;
-        var p2=pt(Math.cos(a)*rr, u*R*weave, Math.sin(a)*rr);
-        var depth2=(p2[2]/R+1)/2;
-        dots.push({ x:p2[0], y:p2[1], z:p2[2],
-          r: ((o.rBase||1.2)+(o.rDepth||1.8)*depth2)*rs,
-          white: 0.55-0.45*depth2, a: endFade*(0.45+0.55*depth2) });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // ribbon / ring — "composing" (sash in orbit) & "breathing" (face-on ring)
-  function frameRibbon(size, t, o){
-    var cx=size/2, cy=size/2, R=(size/2)*0.78;
-    var spin = o.spin==null?1:o.spin;
-    var camTilt=0.3;
-    var pt=makeProj(t*0.1*spin, camTilt, cx, cy, 1);
-    var rs=radiusScale(size, o.rsPow||0.6);
-    var dots=[];
-    var ghostN=o.ghostN||0;
-    for(var i=0;i<ghostN;i++){
-      var d=fibDir(i,ghostN);
-      var p=pt(d[0]*R, d[1]*R, d[2]*R);
-      var depth=(p[2]/R+1)/2;
-      dots.push({ x:p[0], y:p[1], z:p[2], r:0.8*rs, white:0.78, a: 0.1+0.22*depth });
-    }
-    var ya=t*0.24*spin;
-    var ta = o.faceOn ? -camTilt : 0.55+0.3*Math.sin(t*0.18)*spin;
-    var ux=Math.cos(ya), uy=0, uz=Math.sin(ya);
-    var vx=-uz*Math.sin(ta), vy=Math.cos(ta), vz=ux*Math.sin(ta);
-    var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
-    var wobMul = o.wobMul==null?1:o.wobMul;
-    var wobAmp=0.23*wobMul;
-    var baseR = o.faceOn ? R/(1+0.85*wobAmp) : R;
-    var baseLanes=o.lanes||5, segs=o.segs||88;
-    var lanes=Math.max(1, Math.round(baseLanes*(o.bandMul||1)));
-    for(var w=0; w<lanes; w++){
-      var laneOff=(w-(lanes-1)/2)*0.075;
-      var edge=Math.abs(w-(lanes-1)/2)/Math.max(1, (lanes-1)/2);
-      for(var k=0;k<segs;k++){
-        var a=(k/segs)*2*Math.PI;
-        var wob=(0.16*Math.sin(a*3-t*1.7+w*0.22)+0.07*Math.sin(a*5+t*1.1))*wobMul;
-        var radial = o.faceOn ? 1+wob : 1;
-        var off = o.faceOn ? laneOff : laneOff+wob;
-        var x=ux*Math.cos(a)+vx*Math.sin(a)+nx*off;
-        var y=uy*Math.cos(a)+vy*Math.sin(a)+ny*off;
-        var z=uz*Math.cos(a)+vz*Math.sin(a)+nz*off;
-        var l=Math.sqrt(x*x+y*y+z*z);
-        var rr=baseR*radial;
-        var p2=pt((x/l)*rr, (y/l)*rr, (z/l)*rr);
-        var depth2=(p2[2]/R+1)/2;
-        dots.push({ x:p2[0], y:p2[1], z:p2[2],
-          r: ((o.rBase||1.1)+(o.rDepth||1.7)*depth2)*(1-0.25*edge)*rs,
-          white: 0.52-0.44*depth2+0.18*edge, a: 0.4+0.6*depth2 });
-      }
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  // morph — "shaping": dotted outline circle → triangle → square
-  function smoothE(x){ return x*x*(3-2*x); }
-  function polyPath(verts){
-    var V=verts.length, L=[], total=0;
-    for(var i=0;i<V;i++){
-      var a=verts[i], b=verts[(i+1)%V];
-      var l=Math.hypot(b[0]-a[0], b[1]-a[1]);
-      L.push(l); total+=l;
-    }
-    return function(f){
-      var target=f*total, i2=0;
-      while(target>L[i2] && i2<V-1){ target-=L[i2]; i2++; }
-      var a=verts[i2], b=verts[(i2+1)%V];
-      var ff=L[i2]?Math.min(1, target/L[i2]):0;
-      return [a[0]+(b[0]-a[0])*ff, a[1]+(b[1]-a[1])*ff];
-    };
-  }
-  var MORPH_CIRCLE = function(f){ var a=-Math.PI/2+f*2*Math.PI; return [Math.cos(a)*0.24, Math.sin(a)*0.24]; };
-  var MORPH_TRIANGLE = polyPath([[0.0,-0.26],[0.24,0.16],[-0.24,0.16]]);
-  var MORPH_SQUARE = polyPath([[0,-0.2],[0.2,-0.2],[0.2,0.2],[-0.2,0.2],[-0.2,-0.2]]);
-  var MORPH_CYCLE = [MORPH_CIRCLE, MORPH_TRIANGLE, MORPH_SQUARE];
-  function morphN(d){ return Math.max(6, Math.round(34*d)); }
-  var MORPH_HOLD=1.4, MORPH_MORPH=0.9, MORPH_SEG=MORPH_HOLD+MORPH_MORPH;
-  function frameMorph(size, t, o){
-    var K=MORPH_CYCLE.length;
-    var tc=t % (MORPH_SEG*K);
-    var k=Math.floor(tc/MORPH_SEG);
-    var local=tc-k*MORPH_SEG;
-    var m = local>MORPH_HOLD ? smoothE((local-MORPH_HOLD)/MORPH_MORPH) : 0;
-    var sprd=o.spread||1;
-    var pA=MORPH_CYCLE[k], pB=MORPH_CYCLE[(k+1)%K];
-    var M=160, pts=[];
-    for(var i=0;i<M;i++){
-      var f=i/M, a=pA(f), b=pB(f);
-      pts.push([(a[0]+(b[0]-a[0])*m)*sprd, (a[1]+(b[1]-a[1])*m)*sprd]);
-    }
-    var L=[], total=0;
-    for(var j=0;j<M;j++){
-      var a2=pts[j], b2=pts[(j+1)%M];
-      var l=Math.hypot(b2[0]-a2[0], b2[1]-a2[1]);
-      L.push(l); total+=l;
-    }
-    var n=morphN(o.iconD||1);
-    var re=(o.rDot||0.021)*1.35*sprd;
-    var pulse=1+0.02*Math.sin(local*3.1);
-    var dots=[];
-    var c2=size/2;
-    var seg=0, acc=0;
-    for(var k2=0;k2<n;k2++){
-      var target=(k2/n)*total;
-      while(acc+L[seg]<target && seg<M-1){ acc+=L[seg]; seg++; }
-      var pa=pts[seg], pb=pts[(seg+1)%M];
-      var ff=L[seg]?Math.min(1,(target-acc)/L[seg]):0;
-      var x=(pa[0]+(pb[0]-pa[0])*ff)*pulse;
-      var y=(pa[1]+(pb[1]-pa[1])*ff)*pulse;
-      dots.push({ x: c2+x*size, y: c2+y*size, z:0, r: Math.max(0.35, re*size), white:0.1 });
-    }
-    return finalizeFrame(dots, [], o.rMin);
-  }
-
-  var MODE_FRAMES = {
-    orbits: frameOrbits, globe: frameGlobe, rubik: frameRubik, wave: frameWave,
-    web: frameWeb, braid: frameBraid, ribbon: frameRibbon, ring: frameRibbon, morph: frameMorph
-  };
-  var MODE_DRAWS = {};
-  Object.keys(MODE_FRAMES).forEach(function(key){
-    var frame = MODE_FRAMES[key];
-    MODE_DRAWS[key] = function(ctx, size, t, dark, opts){
-      paintFrame(ctx, frame(size, t, opts), dark);
-    };
-  });
-
-  // ---- profiles / presets (density tuning) -----------------------------
-  var COUNT_PAIRS = [['latRings','lonDensity'], ['rings','lonDensity'], ['lanes','segs']];
-  var COUNT_KEYS = ['orbitN','ghostN','nodeN','strandN','signals'];
-  var ICON_DENSITY_KEYS = ['iconD'];
-  var RADIUS_KEYS = ['rBase','rDepth','rActive','rDot','ghostR','partR','partRDepth','nodeR','nodeRDepth'];
-
-  function scaleCounts(opts, scale){
-    var out={}; for(var k in opts){ out[k]=opts[k]; }
-    var done={};
-    var rt=Math.sqrt(scale);
-    COUNT_PAIRS.forEach(function(pair){
-      var a=pair[0], b=pair[1];
-      var va=out[a], vb=out[b];
-      if(va!=null && vb!=null && !done[a] && !done[b]){
-        out[a]=Math.max(2, Math.round(va*rt));
-        out[b]=Math.max(2, Math.round(vb*rt));
-        done[a]=true; done[b]=true;
-      }
-    });
-    COUNT_KEYS.forEach(function(k){
-      var v=out[k];
-      if(v!=null && v!==0 && !done[k]) out[k]=Math.max(1, Math.round(v*scale));
-    });
-    ICON_DENSITY_KEYS.forEach(function(k){
-      var v=out[k];
-      if(v!=null) out[k]=Math.max(0.02, v*scale);
-    });
-    return out;
-  }
-  function scaleRadii(opts, scale){
-    var out={}; for(var k in opts){ out[k]=opts[k]; }
-    RADIUS_KEYS.forEach(function(k){
-      var v=out[k];
-      if(v!=null) out[k]=v*scale;
-    });
-    out.rSizeMul=(out.rSizeMul==null?1:out.rSizeMul)*scale;
-    return out;
-  }
-
-  var BASE_PROFILES = {
-    globe:  { latRings:17, lonDensity:44, rBase:0.6, rDepth:1.7, rBoost:1.0, inkFar:0.62, inkSpan:0.54, rsPow:0.6, rMin:0.3 },
-    orbits: { orbitN:12, ghostN:40, ghostR:0.9, ghostA:0.5, particles:3, partR:1.2, partRDepth:1.6, rsPow:0.6, rMin:0.3 },
-    rubik:  { latRings:15, lonDensity:40, moveCount:14, rBase:0.6, rDepth:1.7, rActive:0.3, inkFar:0.62, inkSpan:0.54, rsPow:0.6, rMin:0.3 },
-    wave:   { rings:15, lonDensity:40, rBase:0.6, rDepth:1.7, rsPow:0.6, rMin:0.3 },
-    web:    { nodeN:30, thr:0.72, signals:5, nodeR:1.4, nodeRDepth:1.8, lineW:0.8, rsPow:0.6, rMin:0.3 },
-    braid:  { strandN:52, turns:3.0, ghostN:150, rBase:1.2, rDepth:1.8, rsPow:0.6, rMin:0.3 },
-    ribbon: { lanes:5, segs:88, ghostN:150, rBase:1.1, rDepth:1.7, rsPow:0.6, rMin:0.3 },
-    ring:   { lanes:5, segs:88, ghostN:0, faceOn:1, rBase:1.1, rDepth:1.7, rsPow:0.6, rMin:0.3 },
-    morph:  { rDot:0.021, iconD:1, rMin:0.25 }
-  };
-
-  var STATE_TO_MODE = {
-    working:'orbits', searching:'globe', solving:'rubik', listening:'wave',
-    connecting:'web', weaving:'braid', composing:'ribbon', breathing:'ring', shaping:'morph'
-  };
-
-  var PRESETS = {
-    orbits: { 64:{speed:1.885,count:1,size:1}, 20:{speed:3.9,count:0.238,size:2.4} },
-    globe:  { 64:{speed:2.015,count:0.42,size:1.15,extra:{scanMul:4.08,dimBase:0.45}}, 20:{speed:2.665,count:0.105,size:1.75,extra:{scanMul:4.335,dimBase:0.45}} },
-    rubik:  { 64:{speed:1.82,count:0.35,size:1.05}, 20:{speed:1.95,count:0.088,size:1.9} },
-    wave:   { 64:{speed:4.388,count:0.341,size:1}, 20:{speed:3.998,count:0.105,size:1.6} },
-    web:    { 64:{speed:3.315,count:1.35,size:0.95}, 20:{speed:6.63,count:0.25,size:1.52} },
-    braid:  { 64:{speed:1.625,count:0.5,size:1}, 20:{speed:2.75,count:0.1125,size:1.36} },
-    ribbon: { 64:{speed:2.34,count:0.25,size:0.85,extra:{spin:0,bandMul:3.9,wobMul:1}}, 20:{speed:3.12,count:0.051,size:1.073,extra:{spin:0,bandMul:4.94,wobMul:1}} },
-    ring:   { 64:{speed:3.24,count:0.25,size:0.956,extra:{spin:0,bandMul:3.627,wobMul:0.368}}, 20:{speed:3.78,count:0.028,size:1.622,extra:{spin:0,bandMul:3.968,wobMul:0.565}} },
-    morph:  { 64:{speed:2.405,count:0.702,size:0.395,extra:{spread:1.45}}, 20:{speed:2.08,count:0.53,size:1.011,extra:{spread:1.45}} }
-  };
-
-  var presetCache = {};
-  function resolvePreset(state, size){
-    var key = state+'-'+size;
-    if(presetCache[key]) return presetCache[key];
-    var mode = STATE_TO_MODE[state];
-    var preset = PRESETS[mode][size];
-    var opts = {}; for(var k in BASE_PROFILES[mode]){ opts[k]=BASE_PROFILES[mode][k]; }
-    if(preset.count !== 1) opts = scaleCounts(opts, preset.count);
-    if(preset.size !== 1) opts = scaleRadii(opts, preset.size);
-    if(preset.extra){ for(var ek in preset.extra){ opts[ek]=preset.extra[ek]; } }
-    var resolved = { mode: mode, speed: preset.speed, opts: opts };
-    presetCache[key] = resolved;
-    return resolved;
-  }
-
-  var LABELS = {
-    working:'Working…', searching:'Searching…', solving:'Solving…', listening:'Listening…',
-    connecting:'Connecting…', weaving:'Weaving…', composing:'Composing…', breathing:'Thinking…', shaping:'Shaping…'
-  };
-
-  /**
-   * Mount a thinking-orb animation on a <canvas>.
-   * opts: { state, size (64|20 — the tuned preset key), renderSize (actual
-   * canvas px, defaults to `size`), dark (bool), speed, paused, reduceMotion }
-   * Returns { stop() } to tear down observers/rAF.
-   */
-  function mount(canvas, opts){
-    opts = opts || {};
-    var state = opts.state || 'working';
-    var size = opts.size || 64;
-    var renderSize = opts.renderSize || size;
-    var dark = opts.dark !== false;
-    var speed = opts.speed || 1;
-    var reduceMotion = !!opts.reduceMotion;
-
-    var dpr = Math.min(2, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
-    canvas.width = Math.round(renderSize*dpr);
-    canvas.height = Math.round(renderSize*dpr);
-    canvas.style.width = renderSize+'px';
-    canvas.style.height = renderSize+'px';
-    var ctx = canvas.getContext('2d');
-    if(!ctx) return { stop: function(){} };
-
-    var resolved = resolvePreset(state, size);
-    var draw = MODE_DRAWS[resolved.mode];
-    var effSpeed = resolved.speed*speed;
-
-    if(!canvas.hasAttribute('role')) canvas.setAttribute('role','img');
-    if(!canvas.hasAttribute('aria-label')) canvas.setAttribute('aria-label', LABELS[state] || 'Thinking…');
-
-    function frame(tSec){
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.clearRect(0,0,renderSize,renderSize);
-      draw(ctx, renderSize, tSec, dark, resolved.opts);
-    }
-
-    if(reduceMotion){
-      frame(0.6);
-      return { stop: function(){} };
-    }
-
-    var raf = 0, running = false;
-    function loop(){
-      frame((performance.now()/1000)*effSpeed);
-      if(running) raf = requestAnimationFrame(loop);
-    }
-    function start(){
-      if(running || opts.paused) return;
-      running = true;
-      raf = requestAnimationFrame(loop);
-    }
-    function stopLoop(){
-      running = false;
-      cancelAnimationFrame(raf);
-    }
-
-    frame((performance.now()/1000)*effSpeed);
-
-    var visible = true;
-    var io = (typeof IntersectionObserver !== 'undefined') ? new IntersectionObserver(function(entries){
-      visible = entries[0].isIntersecting;
-      if(visible && document.visibilityState !== 'hidden') start(); else stopLoop();
-    }) : null;
-    if(io) io.observe(canvas);
-    function onVis(){
-      if(document.visibilityState === 'hidden') stopLoop();
-      else if(visible) start();
-    }
-    document.addEventListener('visibilitychange', onVis);
-    if(!io) start();
-
-    return {
-      stop: function(){
-        stopLoop();
-        if(io) io.disconnect();
-        document.removeEventListener('visibilitychange', onVis);
-      }
-    };
-  }
-
-  return { mount: mount, LABELS: LABELS };
-})();
-</script>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  var form = document.getElementById('ideaForm');
-  var status = document.getElementById('formStatus');
-  var DEST_EMAIL = 'rodaspedro06@gmail.com';
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = form.name.value.trim();
-    var contact = form.contact.value.trim();
-    var idea = form.idea.value.trim();
-    if(!name || !contact || !idea){ return; }
-
-    var subject = 'Nueva consulta para Knova — ' + name;
-    var body = 'Nombre: ' + name + '\nContacto: ' + contact + '\n\nMensaje:\n' + idea;
-    var href = 'mailto:' + DEST_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-
-    window.location.href = href;
-    status.textContent = 'Abriendo tu correo…';
-  });
-
-  // ---- Independent-page navigation ----
-  (function(){
-    var gate = document.getElementById('entryGate');
-    if(!gate) return;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var showGateStep; // assigned below if the interactive gate flow exists
-
-    var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
-
-    function currentView(){
-      if(!gate.classList.contains('gate-hide') && gate.style.display !== 'none'){ return gate; }
-      return pages.find(function(p){ return p.classList.contains('active'); }) || null;
-    }
-
-    function goTo(targetId){
-      var isGate = targetId === 'gate';
-      var target = isGate ? gate : document.getElementById(targetId);
-      if(!target) return;
-      var from = currentView();
-      if(from === target) return;
-
-      if(from){
-        if(from === gate){
-          from.classList.add('gate-hide');
-        } else {
-          from.classList.add('hide-out');
-        }
-      }
-
-      setTimeout(function(){
-        if(from){
-          if(from === gate){ from.style.display = 'none'; }
-          else { from.classList.remove('active', 'hide-out'); }
-        }
-        if(isGate){
-          target.style.display = 'flex';
-          target.classList.remove('gate-hide');
-          if(showGateStep){ showGateStep(0); }
-        } else {
-          target.classList.add('active');
-        }
-        window.scrollTo(0, 0);
-      }, reduceMotion ? 0 : 450);
-    }
-
-    document.querySelectorAll('.gate-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        goTo(btn.dataset.target);
-      });
-    });
-
-    document.querySelectorAll('[data-target]:not(.gate-btn)').forEach(function(el){
-      el.addEventListener('click', function(e){
-        e.preventDefault();
-        goTo(el.dataset.target);
-      });
-    });
-
-    // ---- Entry gate interactive flow (orb -> pregunta -> ingreso -> planes -> industrias) ----
-    var gateFlowEl = document.getElementById('gateFlow');
-    if(gateFlowEl){
-      var flowSteps = Array.prototype.slice.call(gateFlowEl.querySelectorAll('.gate-step'));
-
-      showGateStep = function(n){
-        flowSteps.forEach(function(s){
-          s.classList.toggle('active', Number(s.dataset.step) === n);
-        });
-        gate.classList.toggle('gate-wide', n >= 3);
-        var activeStep = flowSteps[n];
-        if(activeStep){
-          var heading = activeStep.querySelector('h1');
-          if(heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
-        }
-      };
-
-      var orb = document.getElementById('thinkOrb');
-      if(orb){ orb.addEventListener('click', function(){ showGateStep(1); }); }
-
-      var orbCanvas = document.getElementById('thinkOrbCanvas');
-      if(orbCanvas && typeof ThinkingOrbEngine !== 'undefined'){
-        ThinkingOrbEngine.mount(orbCanvas, {
-          state: 'breathing', size: 64, renderSize: 104, dark: true, reduceMotion: reduceMotion
-        });
-      }
-
-      var step1Next = document.getElementById('step1Next');
-      if(step1Next){ step1Next.addEventListener('click', function(){ showGateStep(2); }); }
-
-      document.querySelectorAll('.income-chip').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          document.querySelectorAll('.income-chip').forEach(function(b){ b.classList.remove('selected'); });
-          btn.classList.add('selected');
-          var target = btn.dataset.planTarget;
-          setTimeout(function(){
-            goTo('page-planes');
-            setTimeout(function(){
-              var planEl = target === 'local'
-                ? document.getElementById('precioBase')
-                : document.querySelector('.plan-detail[data-video="' + target + '"]');
-              if(planEl){
-                planEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-                planEl.classList.add('plan-pulse');
-                setTimeout(function(){ planEl.classList.remove('plan-pulse'); }, 2000);
-              }
-            }, reduceMotion ? 50 : 500);
-          }, reduceMotion ? 0 : 300);
-        });
-      });
-
-      var step3Next = document.getElementById('step3Next');
-      if(step3Next){ step3Next.addEventListener('click', function(){ showGateStep(4); }); }
-
-      var industryHelpText = {
-        retail: 'Control de ventas, precios e inventario en tiempo real desde cualquier sucursal.',
-        ferreteria: 'Catálogo extenso, proveedores y control de stock sin perder ni un tornillo.',
-        moda: 'Variantes de talla, color y temporada organizadas por colección.',
-        panaderia: 'Producción, insumos y pedidos del día, sin hojas de cálculo.',
-        restaurante: 'Pedidos, mesas, menú digital y control de insumos en un solo lugar.',
-        servicios: 'Agenda, turnos y seguimiento de clientes, sin perder ninguna cita.',
-        farmacia: 'Lotes, vencimientos y control de inventario con alertas automáticas.',
-        distribuidora: 'Compras, mayoreo y control de bodega para tus rutas de venta.',
-        taller: 'Órdenes de trabajo, inventario de repuestos y clientes en un mismo sistema.',
-        otra: 'Adaptamos la plantilla a cómo trabaja tu negocio, sea cual sea tu industria.'
-      };
-      var industryPillsEls = document.querySelectorAll('.industry-pill');
-      var industryHelpEl = document.getElementById('industryHelp');
-      industryPillsEls.forEach(function(p){
-        p.addEventListener('click', function(){
-          industryPillsEls.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
-          p.classList.add('active');
-          p.setAttribute('aria-pressed','true');
-          if(industryHelpEl){ industryHelpEl.textContent = industryHelpText[p.dataset.industry] || ''; }
-        });
-      });
-
-      var finalCta = document.getElementById('finalCta');
-      if(finalCta){ finalCta.addEventListener('click', function(){ goTo('page-planes'); }); }
-    }
-
-    var gateSkip = document.getElementById('gateSkip');
-    if(gateSkip){
-      gateSkip.addEventListener('click', function(e){
-        e.preventDefault();
-        goTo('page-planes');
-      });
-    }
-  })();
-
-  // ---- Night mode toggle ----
-  (function(){
-    var root = document.documentElement;
-    var buttons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')].filter(Boolean);
-    if(!buttons.length) return;
-    function currentTheme(){
-      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    }
-    function reflect(){
-      var isDark = currentTheme() === 'dark';
-      buttons.forEach(function(btn){
-        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        btn.setAttribute('aria-label', isDark ? 'Cambiar a modo día' : 'Cambiar a modo nocturno');
-      });
-    }
-    reflect();
-    buttons.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try{ localStorage.setItem('knova-theme', next); }catch(e){}
-        reflect();
-      });
-    });
-  })();
-
-  // ---- Mobile nav toggle ----
-  (function(){
-    var toggle = document.getElementById('navToggle');
-    var panel = document.getElementById('mobileNav');
-    if(!toggle || !panel) return;
-    function closeMenu(){
-      panel.classList.remove('open');
-      panel.setAttribute('aria-hidden', 'true');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-    function openMenu(){
-      panel.classList.add('open');
-      panel.setAttribute('aria-hidden', 'false');
-      toggle.setAttribute('aria-expanded', 'true');
-    }
-    toggle.addEventListener('click', function(){
-      if(panel.classList.contains('open')){ closeMenu(); } else { openMenu(); }
-    });
-    panel.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', closeMenu);
-    });
-    window.addEventListener('resize', function(){
-      if(window.innerWidth >= 760){ closeMenu(); }
-    });
-  })();
-
-  // ---- Plan video modal (Básico / Intermedio / Avanzado) ----
-  (function(){
-    // Recorrido de todas las funciones de la app: horizontal en computadora, vertical en celular.
-    var esCelular = function(){ return window.matchMedia('(max-width: 759px)').matches; };
-    var recorrido = function(){
-      return esCelular()
-        ? [{ src: 'video/knova-funciones-celular-v2.mp4', type: 'video/mp4' }]
-        : [{ src: 'video/knova-funciones-v2.mp4', type: 'video/mp4' }];
-    };
-    var videoSources = { cloud: recorrido, multi: recorrido };
-
-    var modal = document.getElementById('videoModal');
-    var frame = modal.querySelector('.video-modal-frame');
-    var player = document.getElementById('videoModalPlayer');
-    var planLabel = document.getElementById('videoModalPlan');
-    var lastFocused = null;
-
-    function openVideo(key, label, triggerEl){
-      var sources = typeof videoSources[key] === 'function' ? videoSources[key]() : videoSources[key];
-      frame.classList.toggle('vertical', esCelular());
-      document.getElementById('videoModalCrear').href = 'https://app.knovagt.com/arma/?plan=' + encodeURIComponent(key);
-      document.getElementById('videoModalConsulta').href = 'https://wa.me/50242777774?text=' + encodeURIComponent('Hola KNOVA, vi el video del plan ' + label + ' y tengo una consulta.');
-      planLabel.textContent = label;
-      if(sources && sources.length){
-        player.innerHTML = '';
-        sources.forEach(function(s){
-          var el = document.createElement('source');
-          el.src = s.src; el.type = s.type;
-          // Si el video no carga, mostramos el aviso en vez de un recuadro negro
-          el.addEventListener('error', function(){ frame.classList.remove('has-video'); });
-          player.appendChild(el);
-        });
-        frame.classList.add('has-video');
-        player.load();
-        player.currentTime = 0;
-        player.play().catch(function(){});
-      } else {
-        player.innerHTML = '';
-        player.removeAttribute('src');
-        frame.classList.remove('has-video');
-      }
-      lastFocused = triggerEl || document.activeElement;
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      var closeBtn = modal.querySelector('.video-modal-close');
-      if(closeBtn){ closeBtn.focus(); }
-    }
-
-    function closeVideo(){
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      player.pause();
-      setTimeout(function(){
-        player.innerHTML = '';
-        player.removeAttribute('src');
-        player.load();
-        frame.classList.remove('has-video');
-      }, 350);
-      if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
-    }
-
-    document.querySelectorAll('.plan-clickable').forEach(function(card){
-      card.addEventListener('click', function(){
-        openVideo(card.dataset.video, card.dataset.videoLabel || '', card);
-      });
-      card.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){
-          e.preventDefault();
-          openVideo(card.dataset.video, card.dataset.videoLabel || '', card);
-        }
-      });
-    });
-
-    modal.querySelectorAll('[data-close-modal]').forEach(function(el){
-      el.addEventListener('click', closeVideo);
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && modal.classList.contains('open')){ closeVideo(); }
-    });
-  })();
-
-  /* ---------- Plan-reel image lightbox ---------- */
-  (function(){
-    var lightbox = document.getElementById('imageLightbox');
-    if(!lightbox) return;
-    var imgEl = document.getElementById('lightboxImg');
-    var captionEl = document.getElementById('lightboxCaption');
-    var reels = Array.prototype.slice.call(document.querySelectorAll('.plan-reel'));
-    if(!reels.length) return;
-
-    var groups = {};
-    reels.forEach(function(reel){
-      var g = reel.dataset.group;
-      groups[g] = Array.prototype.slice.call(reel.querySelectorAll('img'));
-    });
-    var currentGroup = null, currentIndex = 0;
-
-    function show(group, index){
-      var list = groups[group];
-      if(!list || !list.length) return;
-      currentGroup = group;
-      currentIndex = (index + list.length) % list.length;
-      var img = list[currentIndex];
-      imgEl.src = img.src;
-      imgEl.alt = img.alt;
-      captionEl.textContent = img.alt;
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
-    }
-    function close(){
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
-    }
-
-    reels.forEach(function(reel){
-      reel.addEventListener('click', function(){ show(reel.dataset.group, 0); });
-      reel.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(reel.dataset.group, 0); }
-      });
-    });
-    lightbox.querySelectorAll('[data-close-lightbox]').forEach(function(el){
-      el.addEventListener('click', close);
-    });
-    var prevBtn = lightbox.querySelector('.image-lightbox-prev');
-    var nextBtn = lightbox.querySelector('.image-lightbox-next');
-    if(prevBtn) prevBtn.addEventListener('click', function(){ show(currentGroup, currentIndex - 1); });
-    if(nextBtn) nextBtn.addEventListener('click', function(){ show(currentGroup, currentIndex + 1); });
-    document.addEventListener('keydown', function(e){
-      if(!lightbox.classList.contains('open')) return;
-      if(e.key === 'Escape'){ close(); }
-      if(e.key === 'ArrowLeft'){ show(currentGroup, currentIndex - 1); }
-      if(e.key === 'ArrowRight'){ show(currentGroup, currentIndex + 1); }
-    });
-  })();
-
-  /* ---------- Scroll reveal ---------- */
-  (function(){
-    var els = document.querySelectorAll('.reveal');
-    if(!els.length) return;
-    if(typeof IntersectionObserver === 'undefined'){
-      els.forEach(function(el){ el.classList.add('in-view'); });
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function(el){ io.observe(el); });
-  })();
-
-  /* ---------- Cursor spotlight on cards ---------- */
-  (function(){
-    if(window.matchMedia && window.matchMedia('(hover: none)').matches) return;
-    var SEL = '.plan, .usecase, .why, .step, .gate-plan, .income-chip';
-    document.addEventListener('pointermove', function(e){
-      var el = e.target.closest ? e.target.closest(SEL) : null;
-      if(!el) return;
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-    }, { passive: true });
-  })();
-
-</script>
-
-</body></html>
+<script src="js/sitio.js"></script>
+</body>
+</html>
